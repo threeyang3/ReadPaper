@@ -147,6 +147,55 @@
         "papers/robotics/pose-estimation/doi-10.1109-tro.2025.3562484/notes/explainer.zh-CN.md",
         "papers/robotics/pose-estimation/doi-10.1109-tro.2025.3562484/notes/dialogue.md"
       ]
+    },
+    {
+      "paper_uid": "arxiv:2605.00416",
+      "title": "Learning while Deploying: Fleet-Scale Reinforcement Learning for Generalist Robot Policies",
+      "title_zh": "边部署边学习：面向通用机器人策略的集群级强化学习",
+      "authors": [
+        "Yi Wang",
+        "Xinchen Li",
+        "Pengwei Xie",
+        "Pu Yang",
+        "Buqing Nie",
+        "Yunuo Cai",
+        "Qinglin Zhang",
+        "Chendi Qu",
+        "Jeffrey Wu",
+        "Jianheng Song",
+        "Xinlin Ren",
+        "Jingshun Huang",
+        "Mingjie Pan",
+        "Siyuan Feng",
+        "Zhi Chen",
+        "Jianlan Luo"
+      ],
+      "year": 2026,
+      "category": "robotics/reinforcement-learning",
+      "tags": [
+        "VLA",
+        "offline-to-online RL",
+        "human intervention",
+        "continual learning",
+        "DIVL",
+        "QAM",
+        "fleet learning",
+        "SERL",
+        "HIL-SERL"
+      ],
+      "first_read": "2026-11-30",
+      "metadata_path": "papers/robotics/reinforcement-learning/arxiv-2605.00416/metadata.json",
+      "pdf_path": null,
+      "pdf_state": "link-only",
+      "pdf_sha256": null,
+      "source_pdf": "https://arxiv.org/pdf/2605.00416v1",
+      "source_url": "https://arxiv.org/abs/2605.00416",
+      "arxiv_version": "v1",
+      "analysis_scope": "arXiv v1 HTML method, experimental tables and implementation appendix reviewed; compared with SERL, HIL-SERL, SOP and original QAM. No independent reproduction. Original PDF linked only.",
+      "notes": [
+        "papers/robotics/reinforcement-learning/arxiv-2605.00416/notes/explainer.zh-CN.md",
+        "papers/robotics/reinforcement-learning/arxiv-2605.00416/notes/dialogue.md"
+      ]
     }
   ]
 }
