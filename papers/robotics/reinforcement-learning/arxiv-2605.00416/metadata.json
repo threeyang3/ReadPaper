@@ -1,0 +1,52 @@
+{
+  "id": "arxiv:2605.00416",
+  "title": "Learning while Deploying: Fleet-Scale Reinforcement Learning for Generalist Robot Policies",
+  "title_zh": "边部署边学习：面向通用机器人策略的集群级强化学习",
+  "authors": [
+    "Yi Wang",
+    "Xinchen Li",
+    "Pengwei Xie",
+    "Pu Yang",
+    "Buqing Nie",
+    "Yunuo Cai",
+    "Qinglin Zhang",
+    "Chendi Qu",
+    "Jeffrey Wu",
+    "Jianheng Song",
+    "Xinlin Ren",
+    "Jingshun Huang",
+    "Mingjie Pan",
+    "Siyuan Feng",
+    "Zhi Chen",
+    "Jianlan Luo"
+  ],
+  "year": 2026,
+  "conference": "CoRL 2026 (author publication list)",
+  "arxiv": "2605.00416",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2605.00416v1",
+  "source_url": "https://arxiv.org/abs/2605.00416",
+  "project_url": "https://learning-while-deploying.github.io/",
+  "license": "arXiv perpetual non-exclusive license",
+  "paper_license_check": "arXiv v1 non-exclusive license does not grant general public redistribution. Link only in public repository.",
+  "primary_category": "robotics/reinforcement-learning",
+  "tags": [
+    "VLA",
+    "offline-to-online RL",
+    "human intervention",
+    "continual learning",
+    "DIVL",
+    "QAM",
+    "fleet learning",
+    "SERL",
+    "HIL-SERL"
+  ],
+  "read_status": "first-read-completed",
+  "date_first_read": "2026-11-30",
+  "analysis_scope": "arXiv v1 HTML method, experimental tables and implementation appendix reviewed; compared with SERL, HIL-SERL, SOP and original QAM. No independent reproduction. Original PDF linked only.",
+  "notes": [
+    "notes/explainer.zh-CN.md",
+    "notes/dialogue.md"
+  ]
+}
