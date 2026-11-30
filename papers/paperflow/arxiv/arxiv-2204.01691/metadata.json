@@ -1,0 +1,90 @@
+{
+  "id": "arxiv:2204.01691",
+  "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+  "authors": [
+    "Michael Ahn",
+    "Anthony Brohan",
+    "Noah Brown",
+    "Yevgen Chebotar",
+    "Omar Cortes",
+    "Byron David",
+    "Chelsea Finn",
+    "Chuyuan Fu",
+    "Keerthana Gopalakrishnan",
+    "Karol Hausman",
+    "Alex Herzog",
+    "Daniel Ho",
+    "Jasmine Hsu",
+    "Julian Ibarz",
+    "Brian Ichter",
+    "Alex Irpan",
+    "Eric Jang",
+    "Rosario Jauregui Ruano",
+    "Kyle Jeffrey",
+    "Sally Jesmonth",
+    "Nikhil J Joshi",
+    "Ryan Julian",
+    "Dmitry Kalashnikov",
+    "Yuheng Kuang",
+    "Kuang-Huei Lee",
+    "Sergey Levine",
+    "Yao Lu",
+    "Linda Luu",
+    "Carolina Parada",
+    "Peter Pastor",
+    "Jornell Quiambao",
+    "Kanishka Rao",
+    "Jarek Rettinghouse",
+    "Diego Reyes",
+    "Pierre Sermanet",
+    "Nicolas Sievers",
+    "Clayton Tan",
+    "Alexander Toshev",
+    "Vincent Vanhoucke",
+    "Fei Xia",
+    "Ted Xiao",
+    "Peng Xu",
+    "Sichun Xu",
+    "Mengyuan Yan",
+    "Andy Zeng"
+  ],
+  "year": 2022,
+  "arxiv": "2204.01691",
+  "arxiv_version": "v2",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2204.01691v2",
+  "source_pdf_sha256": "48c22d36a044bbbd34e640beb1db4fb4ba57e74d97fefa0fb121d55c31282312",
+  "source_url": "https://arxiv.org/abs/2204.01691v2",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Embodied Intelligence",
+    "Imitation Learning",
+    "Reinforcement Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v2.json",
+      "sha256": "1b7ae6c55af2e70a05233fcca6c46d972259f21359a7d6a3bc99df6ee18d77f6",
+      "source_path": "papers/arxiv_2204.01691/raw/v2.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/b5c3034ac1356912087b2e0b.json",
+      "sha256": "8fce09f4e2d1a6572aab6ad422e3b296e3865e73de0f5957ad098d0bc26dc657",
+      "source_path": "papers/arxiv_2204.01691/ai/codex/b5c3034ac1356912087b2e0b.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://say-can.github.io/"
+}

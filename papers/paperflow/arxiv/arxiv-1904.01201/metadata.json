@@ -1,0 +1,57 @@
+{
+  "id": "arxiv:1904.01201",
+  "title": "Habitat: A Platform for Embodied AI Research",
+  "authors": [
+    "Manolis Savva",
+    "Abhishek Kadian",
+    "Oleksandr Maksymets",
+    "Yili Zhao",
+    "Erik Wijmans",
+    "Bhavana Jain",
+    "Julian Straub",
+    "Jia Liu",
+    "Vladlen Koltun",
+    "Jitendra Malik",
+    "Devi Parikh",
+    "Dhruv Batra"
+  ],
+  "year": 2019,
+  "arxiv": "1904.01201",
+  "arxiv_version": "v2",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/1904.01201v2",
+  "source_pdf_sha256": "53485f2ed9af000b4f929be140c94e9bc097a59b69a0e5ae847446c0bb947e18",
+  "source_url": "https://arxiv.org/abs/1904.01201v2",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Embodied Intelligence",
+    "Reinforcement Learning",
+    "Imitation Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v2.json",
+      "sha256": "153e63b66b64fee1d31628e9939348ccd0827a7c8a8c5484fa36de0a82362366",
+      "source_path": "papers/arxiv_1904.01201/raw/v2.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/1fc11aa45c20bd4343ebfb8e.json",
+      "sha256": "9986e50a74c8fe5ab40ae99a8c32160d77329cb8dd4e358d2f4c1122552bf4e8",
+      "source_path": "papers/arxiv_1904.01201/ai/codex/1fc11aa45c20bd4343ebfb8e.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://aihabitat.org"
+}

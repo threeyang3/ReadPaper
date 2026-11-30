@@ -1,0 +1,58 @@
+{
+  "id": "arxiv:2606.11184",
+  "title": "TacForeSight: Force-Guided Tactile World Model for Contact-Rich Manipulation",
+  "authors": [
+    "Yujie Zang",
+    "Yuhang Zheng",
+    "Xian Nie",
+    "Yupeng Zheng",
+    "Shuai Tian",
+    "Songen Gu",
+    "Chen Gao",
+    "Zining Wang",
+    "Shuicheng Yan",
+    "Wenchao Ding"
+  ],
+  "year": 2026,
+  "arxiv": "2606.11184",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2606.11184v1",
+  "source_pdf_sha256": "aebe435c0b1e380379e3e440a5ce1c4bb8f4eba74bc5334517a09dc39cc1fd0a",
+  "source_url": "https://arxiv.org/abs/2606.11184v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Embodied Intelligence",
+    "Tactile Sensing",
+    "World Models",
+    "Imitation Learning",
+    "Contact Rich Manipulation",
+    "Reinforcement Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-18.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "8df6a7627100926c5a6ffe5a4e52f4fbfadf4eb58cc268549ec94e88a15ab06a",
+      "source_path": "papers/arxiv_2606.11184/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/2a2d546fd8ae42466db2e669.json",
+      "sha256": "ca262c3171f91aa34e74a0559b030f97c9fac88ee749d464ff88de5cf62cb729",
+      "source_path": "papers/arxiv_2606.11184/ai/codex/2a2d546fd8ae42466db2e669.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://tacforesight.github.io/ProjectPage"
+}

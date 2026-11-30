@@ -1,0 +1,72 @@
+{
+  "id": "arxiv:2410.24164",
+  "title": "$π_0$: A Vision-Language-Action Flow Model for General Robot Control",
+  "authors": [
+    "Kevin Black",
+    "Noah Brown",
+    "Danny Driess",
+    "Adnan Esmail",
+    "Michael Equi",
+    "Chelsea Finn",
+    "Niccolo Fusai",
+    "Lachy Groom",
+    "Karol Hausman",
+    "Brian Ichter",
+    "Szymon Jakubczak",
+    "Tim Jones",
+    "Liyiming Ke",
+    "Sergey Levine",
+    "Adrian Li-Bell",
+    "Mohith Mothukuri",
+    "Suraj Nair",
+    "Karl Pertsch",
+    "Lucy Xiaoyang Shi",
+    "James Tanner",
+    "Quan Vuong",
+    "Anna Walling",
+    "Haohuan Wang",
+    "Ury Zhilinsky"
+  ],
+  "year": 2024,
+  "arxiv": "2410.24164",
+  "arxiv_version": "v4",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2410.24164v4",
+  "source_pdf_sha256": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+  "source_url": "https://arxiv.org/abs/2410.24164v4",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Robot Foundation Models",
+    "Vision Language Action",
+    "Robot Manipulation",
+    "Imitation Learning",
+    "Dexterous Manipulation",
+    "Reinforcement Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical claude/mimo-v2.5 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v4.json",
+      "sha256": "36c4a2b2edde0c91533a1da0ce99ef9fb469f5a937d8a3902a32f8de654bce15",
+      "source_path": "papers/arxiv_2410.24164/raw/v4.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/claude/fcc389b998a693b205919c65.json",
+      "sha256": "bfdb7d911c37ba7a057253f695942e75241f973e5c9ec399ff54ffa99310a46f",
+      "source_path": "papers/arxiv_2410.24164/ai/claude/fcc389b998a693b205919c65.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://physicalintelligence.company/blog/pi0"
+}

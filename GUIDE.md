@@ -51,3 +51,13 @@
 - 新下载的 PDF 生成 `paper.pdf.provenance.json`，记录来源、版本和哈希；已有无 sidecar 的 PDF 作为 legacy 标识，不会自动覆盖。版本变化需要显式保存新旧版本及重新分析，不能仅改元数据而悄悄沿用旧 PDF。
 - 分析范围 `analysis_scope` 与 PDF 可用性是两项独立证据；阅读客户端必须分别展示。修改人类笔记必须用增量编辑，导入程序应只写自己的派生文件。
 - `catalog.json` 适合云端服务与阅读器读取；它**不是** PaperFlow 的标准公共 Feed，不能把它直接传给 `paperflow source sync`。正式桥接前必须做身份映射和数据层级适配。
+
+## 统一分析格式
+
+从根目录的 [analysis-index.json](analysis-index.json) 读取 `schema_version: 1` 的 `entries`。按 `paper_uid` 查找一篇论文的所有记录，再用 `kind` 区分精读、讨论、历史 AI 分析、公开批注和网页分析。每条记录用同样的 `sections` 数组表示正文，每节含 `heading` 和 `text`。同一篇论文可以有不同时间、不同来源的多份结果。
+
+`path` 指向仓库内的来源文件，`sha256` 标识该来源；`source_version` 和 `pdf_sha256` 描述分析所对应的论文版本与原文。已有证据决定 `provider`、`model` 和 `analyzed_at` 的取值。缺失项保留为 `null`。版权、再分发条件和来源以各篇的记录为准。完整性可通过重建并核对两个索引来检查。
+
+1. 定位已有的 `paper_uid`。编写精读或讨论时编辑论文下的 `notes/`。GPT Pro 等网页生产者按 PaperFlow 的 `paperflow.web-analysis.v1` 提交文件到 `notes/paperflow/<provider>.json`，记录当次实际观察到的模型、时间、版本与 PDF 哈希。[网页结果协议及生产者提示词](https://github.com/threeyang3/PaperRead/blob/codex/dual-client-onboarding-hardening/docs/web-analysis-exchange.md)
+2. 在仓库根运行 `python scripts/build_catalog.py --write`，再运行 `python scripts/build_catalog.py --check`。把变更的源文件、`catalog.json` 和 `analysis-index.json` 一并提交。读取方始终可以追溯源文件。历史 Feed 自动生成的 Markdown 供人阅读，索引按底层 AI 记录计数。
+3. 曾经订阅 ArXiv-data 的客户端仍可读取旧 Feed。原 Feed 发布器会替换它管理的 `papers/` 目录；对本仓库的更新使用以上归档流程。

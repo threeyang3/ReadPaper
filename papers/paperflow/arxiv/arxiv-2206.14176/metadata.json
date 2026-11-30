@@ -1,0 +1,50 @@
+{
+  "id": "arxiv:2206.14176",
+  "title": "DayDreamer: World Models for Physical Robot Learning",
+  "authors": [
+    "Philipp Wu",
+    "Alejandro Escontrela",
+    "Danijar Hafner",
+    "Ken Goldberg",
+    "Pieter Abbeel"
+  ],
+  "year": 2022,
+  "arxiv": "2206.14176",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2206.14176v1",
+  "source_pdf_sha256": "2ee10ae0961bef97ca522bb7ee5b7514e7a918a637dedad569b572b18bccb35e",
+  "source_url": "https://arxiv.org/abs/2206.14176v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "World Models",
+    "Imitation Learning",
+    "Reinforcement Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "4aba076ccc26f6ea5c275cf86cea4cf6dcfb4e817c4b5d28fc945bcb068ddd38",
+      "source_path": "papers/arxiv_2206.14176/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/f2043af1f19edb25fce13133.json",
+      "sha256": "ef7830b2aba5a36269e5e440140bc3889b6039b242dc8bcc4c2f97084fd20a76",
+      "source_path": "papers/arxiv_2206.14176/ai/codex/f2043af1f19edb25fce13133.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://danijar.com/daydreamer"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "arxiv:2211.12498",
+  "title": "Touch and Go: Learning from Human-Collected Vision and Touch",
+  "authors": [
+    "Fengyu Yang",
+    "Chenyang Ma",
+    "Jiacheng Zhang",
+    "Jing Zhu",
+    "Wenzhen Yuan",
+    "Andrew Owens"
+  ],
+  "year": 2022,
+  "arxiv": "2211.12498",
+  "arxiv_version": "v2",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2211.12498v2",
+  "source_pdf_sha256": "ec2d7627a8d8dc37507db8bc9aea51fadbe5410a55c0b43dafc3004a3b12dff4",
+  "source_url": "https://arxiv.org/abs/2211.12498v2",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Tactile Sensing",
+    "Imitation Learning",
+    "Reinforcement Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v2.json",
+      "sha256": "7aa480d32b4a50d9aa6b59c27e2af0a6aa7c0fd0714ad74cb3cb6bce11f217a0",
+      "source_path": "papers/arxiv_2211.12498/raw/v2.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/86b8a978a7e0b8cb86dd8ce3.json",
+      "sha256": "e5451c8f64ac27de8f7b8df0352b4f4b187bd91d38aea3e3e4dbbe67158b999e",
+      "source_path": "papers/arxiv_2211.12498/ai/codex/86b8a978a7e0b8cb86dd8ce3.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://touch-and-go.github.io"
+}

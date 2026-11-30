@@ -1,0 +1,63 @@
+{
+  "id": "arxiv:2606.13102",
+  "title": "FTP-1: A Generalist Foundation Tactile Policy Across Tactile Sensors for Contact-Rich Manipulation",
+  "authors": [
+    "Chengbo Yuan",
+    "Zicheng Zhang",
+    "Mingjie Zhou",
+    "Wendi Chen",
+    "Yi Wang",
+    "Zhuoyang Liu",
+    "Dantong Niu",
+    "Shuo Wang",
+    "Hui Zhang",
+    "Wenkang Zhang",
+    "Yingdong Hu",
+    "Yuanqing Gong",
+    "Wanli Xing",
+    "Chuan Wen",
+    "Cewu Lu",
+    "Kaifeng Zhang",
+    "Yang Gao"
+  ],
+  "year": 2026,
+  "arxiv": "2606.13102",
+  "arxiv_version": "v2",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2606.13102v2",
+  "source_pdf_sha256": "2e94db9bfdfce83534c9f606be9119aac0afe8845a16a52f1296b18599e263a4",
+  "source_url": "https://arxiv.org/abs/2606.13102v2",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Embodied Intelligence",
+    "Tactile Sensing",
+    "Contact Rich Manipulation",
+    "Imitation Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v2.json",
+      "sha256": "9f1cd839345212aaf2c169eea375c301fb536f31ba920c4a941d7e459bec4664",
+      "source_path": "papers/arxiv_2606.13102/raw/v2.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/10ca87b46c4ab05fd3146b1a.json",
+      "sha256": "1bb29516f2c2f99043044eda6182ee001ea8af820096e2435bcef606be6aebf1",
+      "source_path": "papers/arxiv_2606.13102/ai/codex/10ca87b46c4ab05fd3146b1a.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://ftp1-policy.github.io"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "arxiv:2603.05754",
+  "title": "Safe-Night VLA: Seeing the Unseen via Thermal-Perceptive Vision-Language-Action Models for Safety-Critical Manipulation",
+  "authors": [
+    "Dian Yu",
+    "Qingchuan Zhou",
+    "Bingkun Huang",
+    "Majid Khadiv",
+    "Zewen Yang"
+  ],
+  "year": 2026,
+  "arxiv": "2603.05754",
+  "arxiv_version": "v2",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2603.05754v2",
+  "source_pdf_sha256": "98b7436e801e1371530c6f8519b956fe44a910b87f8d3b78ef979efa4a4e6ab6",
+  "source_url": "https://arxiv.org/abs/2603.05754v2",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Vision Language Action",
+    "Robot Manipulation",
+    "Imitation Learning",
+    "Diffusion Policy",
+    "Reinforcement Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v2.json",
+      "sha256": "587610f3acc03d634f0cccd9967538530b814a5961c95e35a1734adaab335503",
+      "source_path": "papers/arxiv_2603.05754/raw/v2.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/4c572e0d902ce29843cec356.json",
+      "sha256": "ece4a470571af2ad0054671570fc946c445691396100f50b6a0cad278648e905",
+      "source_path": "papers/arxiv_2603.05754/ai/codex/4c572e0d902ce29843cec356.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://thisanwerss.github.io/Safe-Night-VLA"
+}

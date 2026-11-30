@@ -1,0 +1,50 @@
+{
+  "id": "arxiv:2107.04034",
+  "title": "RMA: Rapid Motor Adaptation for Legged Robots",
+  "authors": [
+    "Ashish Kumar",
+    "Zipeng Fu",
+    "Deepak Pathak",
+    "Jitendra Malik"
+  ],
+  "year": 2021,
+  "arxiv": "2107.04034",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2107.04034v1",
+  "source_pdf_sha256": "d8660da881851756287efab24d85f5c629ba97878f70297eb429a8e8a9a57846",
+  "source_url": "https://arxiv.org/abs/2107.04034v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Embodied Intelligence",
+    "Reinforcement Learning",
+    "Deformable Object Manipulation",
+    "Sim-to-Real"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "7fd4d53450c51465d2389a8a127abfd77e98bdfeee214ecb78de245db0608a31",
+      "source_path": "papers/arxiv_2107.04034/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/72e9e37cd6d323e513ccc991.json",
+      "sha256": "a975ae27de219be4be0f5d26745febe2278733f713f694687f8084f8441cfe7e",
+      "source_path": "papers/arxiv_2107.04034/ai/codex/72e9e37cd6d323e513ccc991.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://ashish-kmr.github.io/rma-legged-robots/"
+}

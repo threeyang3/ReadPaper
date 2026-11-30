@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReadPaper unified reading index v1",
+  "description": "Generated from the archive sources, in repository-relative path order per paper. Consumers can read sections for every kind. The path points to the independently inspectable original and the digest identifies its content. Edit sources and regenerate the index.",
+  "type": "object",
+  "required": ["schema_version", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["paper_uid", "kind", "path", "sha256", "provider", "model", "analyzed_at", "source_version", "pdf_sha256", "sections"],
+        "properties": {
+          "paper_uid": {"type": "string", "pattern": "^(arxiv|doi):.+$"},
+          "kind": {"enum": ["reading-note", "discussion", "feed-analysis", "web-analysis", "community"]},
+          "path": {"type": "string", "pattern": "^papers/", "description": "Original Markdown, web packet, Feed AI record or public community revision."},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of the original Git file. Native text and web packets use LF as in Git. Preserved Feed records hash the exact imported bytes."},
+          "provider": {"type": ["string", "null"], "minLength": 1},
+          "model": {"type": ["string", "null"], "minLength": 1, "description": "Model reported by the source. Undisclosed model names are null."},
+          "analyzed_at": {"type": ["string", "null"], "format": "date-time", "description": "Original analysis time, or creation time for a public community contribution. A paper's first reading date is not an analysis timestamp."},
+          "source_version": {"type": ["integer", "null"], "minimum": 1, "description": "Version identified by the analysis, a matched immutable raw record, or a community annotation anchor."},
+          "pdf_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$", "description": "Digest of the PDF used by this specific record, when supported by its provenance."},
+          "sections": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["heading", "text"],
+              "properties": {
+                "heading": {"type": "string", "minLength": 1},
+                "text": {"type": "string", "description": "Readable source content in Markdown. Contributions are presented as a list, and native Markdown retains the complete document. Resolve relative links against the original path."}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

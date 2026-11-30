@@ -1,0 +1,52 @@
+{
+  "id": "arxiv:2304.13705",
+  "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+  "authors": [
+    "Tony Z. Zhao",
+    "Vikash Kumar",
+    "Sergey Levine",
+    "Chelsea Finn"
+  ],
+  "year": 2023,
+  "arxiv": "2304.13705",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2304.13705v1",
+  "source_pdf_sha256": "2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+  "source_url": "https://arxiv.org/abs/2304.13705v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Imitation Learning",
+    "Teleoperation",
+    "Embodied Intelligence",
+    "Deformable Object Manipulation",
+    "Reinforcement Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "07a3d17d8e61499620edc174e34148acc425d4dbeb311e4a4f296b6a15302712",
+      "source_path": "papers/arxiv_2304.13705/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/cc9e09a3f134ba29deb3d4bf.json",
+      "sha256": "dee34eded86ba967ea9f51f5d28326d1f8d6b9f9e165c97e201456aceb6582d4",
+      "source_path": "papers/arxiv_2304.13705/ai/codex/cc9e09a3f134ba29deb3d4bf.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://tonyzhaozh.github.io/aloha/",
+  "code_url": "https://github.com/"
+}

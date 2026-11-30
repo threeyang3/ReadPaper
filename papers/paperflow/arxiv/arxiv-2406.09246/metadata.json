@@ -1,0 +1,66 @@
+{
+  "id": "arxiv:2406.09246",
+  "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+  "authors": [
+    "Moo Jin Kim",
+    "Karl Pertsch",
+    "Siddharth Karamcheti",
+    "Ted Xiao",
+    "Ashwin Balakrishna",
+    "Suraj Nair",
+    "Rafael Rafailov",
+    "Ethan Foster",
+    "Grace Lam",
+    "Pannag Sanketi",
+    "Quan Vuong",
+    "Thomas Kollar",
+    "Benjamin Burchfiel",
+    "Russ Tedrake",
+    "Dorsa Sadigh",
+    "Sergey Levine",
+    "Percy Liang",
+    "Chelsea Finn"
+  ],
+  "year": 2024,
+  "arxiv": "2406.09246",
+  "arxiv_version": "v3",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2406.09246v3",
+  "source_pdf_sha256": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be",
+  "source_url": "https://arxiv.org/abs/2406.09246v3",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Vision Language Action",
+    "Robot Manipulation",
+    "Imitation Learning",
+    "Diffusion Policy",
+    "Reinforcement Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v3.json",
+      "sha256": "c755e18ccbc964ebf204b56888b40b6d2c31d7d33647e4afae04d7d3caad61fc",
+      "source_path": "papers/arxiv_2406.09246/raw/v3.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/923732c85e9b447e7bc56184.json",
+      "sha256": "4dacd721fcc1b5b8ff669550cf0346da8de1f53b55eeff6c0ea533c1ec938b4f",
+      "source_path": "papers/arxiv_2406.09246/ai/codex/923732c85e9b447e7bc56184.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://openvla.github.io",
+  "code_url": "https://github.com/NVIDIA/TensorRT-LLM"
+}

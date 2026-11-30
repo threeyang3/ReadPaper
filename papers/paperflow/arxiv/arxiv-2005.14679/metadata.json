@@ -1,0 +1,58 @@
+{
+  "id": "arxiv:2005.14679",
+  "title": "DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor with Application to In-Hand Manipulation",
+  "authors": [
+    "Mike Lambeta",
+    "Po-Wei Chou",
+    "Stephen Tian",
+    "Brian Yang",
+    "Benjamin Maloon",
+    "Victoria Rose Most",
+    "Dave Stroud",
+    "Raymond Santos",
+    "Ahmad Byagowi",
+    "Gregg Kammerer",
+    "Dinesh Jayaraman",
+    "Roberto Calandra"
+  ],
+  "year": 2020,
+  "arxiv": "2005.14679",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2005.14679v1",
+  "source_pdf_sha256": "dbcae130d003bcea9c4a61075458f3ea11597c60e029c18b88f254958fc97d14",
+  "source_url": "https://arxiv.org/abs/2005.14679v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Robot Manipulation",
+    "Tactile Sensing",
+    "Imitation Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "9aed30d795ab679a174b84564f64f71096f43212d921038fa0876f5507656445",
+      "source_path": "papers/arxiv_2005.14679/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/093a76ac7d64f2dc4f8a2414.json",
+      "sha256": "44c7f181cc6cf1c5d0433917280aba738ebe7e30ff65297b8c04ec44d4bb1e3f",
+      "source_path": "papers/arxiv_2005.14679/ai/codex/093a76ac7d64f2dc4f8a2414.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "doi": "10.1109/LRA.2020.2977257",
+  "project_url": "https://digit.ml/"
+}

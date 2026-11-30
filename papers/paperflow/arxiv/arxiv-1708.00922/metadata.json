@@ -1,0 +1,48 @@
+{
+  "id": "arxiv:1708.00922",
+  "title": "Improved GelSight Tactile Sensor for Measuring Geometry and Slip",
+  "authors": [
+    "Siyuan Dong",
+    "Wenzhen Yuan",
+    "Edward Adelson"
+  ],
+  "year": 2017,
+  "arxiv": "1708.00922",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/1708.00922v1",
+  "source_pdf_sha256": "9c27d57d760f895d2d90c8c287368ee90580f1f72b8be0d5d7016cd2aa207afb",
+  "source_url": "https://arxiv.org/abs/1708.00922v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Tactile Sensing",
+    "Imitation Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "1a16feaddddb9f17098850658e94351d0a422289aa2dc671c9a485195c5c49df",
+      "source_path": "papers/arxiv_1708.00922/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/d85fd14d0e18f6eaa0b100cb.json",
+      "sha256": "8489fed75a69dd2907bd92385aea93f74373e21698e4c7edd5e760e9e4758188",
+      "source_path": "papers/arxiv_1708.00922/ai/codex/d85fd14d0e18f6eaa0b100cb.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "doi": "10.1109/IROS.2017.8202149",
+  "project_url": "http://people.csail.mit.edu/yuan"
+}

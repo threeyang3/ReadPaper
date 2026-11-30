@@ -1,0 +1,28 @@
+feed_schema_version: 2
+feed_id: arxiv-data
+name: ArXiv Data
+publisher:
+  name: threeyang
+  url: https://github.com/threeyang3
+generated_at: '2026-08-02T16:16:42.870880+08:00'
+minimum_reader_version: 1.4.0
+default_branch: main
+data_license: CC-BY-4.0
+pdf_policy: link-only
+arxiv_attribution: true
+community_data_schema_version: 1
+capabilities:
+  raw: true
+  ai: true
+  community: true
+schemas:
+  raw: schemas/raw-paper.schema.json
+  ai: schemas/ai-analysis.schema.json
+  community: schemas/community-contribution.schema.json
+licenses:
+  data: CC-BY-4.0
+  community: CC-BY-4.0
+policy:
+  pdf: link-only
+  community_opt_in: true
+  maximum_quote_characters: 500

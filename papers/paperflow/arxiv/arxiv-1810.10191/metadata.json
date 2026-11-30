@@ -1,0 +1,54 @@
+{
+  "id": "arxiv:1810.10191",
+  "title": "Making Sense of Vision and Touch: Self-Supervised Learning of Multimodal Representations for Contact-Rich Tasks",
+  "authors": [
+    "Michelle A. Lee",
+    "Yuke Zhu",
+    "Krishnan Srinivasan",
+    "Parth Shah",
+    "Silvio Savarese",
+    "Li Fei-Fei",
+    "Animesh Garg",
+    "Jeannette Bohg"
+  ],
+  "year": 2018,
+  "arxiv": "1810.10191",
+  "arxiv_version": "v2",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/1810.10191v2",
+  "source_pdf_sha256": "b4ea73bd6fc5b0e7213881b664464b7351f91a57c0639d7fb6f97244af0391b5",
+  "source_url": "https://arxiv.org/abs/1810.10191v2",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Reinforcement Learning",
+    "Robot Manipulation",
+    "Contact Rich Manipulation",
+    "Imitation Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v2.json",
+      "sha256": "b8a12776b04ac6c4bff39abd313a302db6156d07876c6aa3a3064d6d0907b60f",
+      "source_path": "papers/arxiv_1810.10191/raw/v2.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/d9198ab27827783071745a51.json",
+      "sha256": "89789a4f39e20d0f8d5a370b636ceada01e430ee98bf35827cf21ab90e24b7e5",
+      "source_path": "papers/arxiv_1810.10191/ai/codex/d9198ab27827783071745a51.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://sites.google.com/view/"
+}

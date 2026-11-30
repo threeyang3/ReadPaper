@@ -1,0 +1,49 @@
+{
+  "id": "arxiv:2111.00071",
+  "title": "ReSkin: versatile, replaceable, lasting tactile skins",
+  "authors": [
+    "Raunaq Bhirangi",
+    "Tess Hellebrekers",
+    "Carmel Majidi",
+    "Abhinav Gupta"
+  ],
+  "year": 2021,
+  "arxiv": "2111.00071",
+  "arxiv_version": "v2",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2111.00071v2",
+  "source_pdf_sha256": "b0897a9707c8e32d86856a13328e9197707c10570e12037f54a73d43833c98bd",
+  "source_url": "https://arxiv.org/abs/2111.00071v2",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Tactile Sensing",
+    "Imitation Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v2.json",
+      "sha256": "d093fc3e980822d20171d1c0519e120dc9b8ded5b2b477be3c6b91c875a22347",
+      "source_path": "papers/arxiv_2111.00071/raw/v2.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/eb1ba0537aabcd4c205f53cc.json",
+      "sha256": "efe44b26d3047f5a12908241367c44bd5c82bcaabec1488372f4efb33edce436",
+      "source_path": "papers/arxiv_2111.00071/ai/codex/eb1ba0537aabcd4c205f53cc.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://reskin.dev/",
+  "journal": "PMLR 164:587-597, 2022"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "arxiv:1703.06907",
+  "title": "Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World",
+  "authors": [
+    "Josh Tobin",
+    "Rachel Fong",
+    "Alex Ray",
+    "Jonas Schneider",
+    "Wojciech Zaremba",
+    "Pieter Abbeel"
+  ],
+  "year": 2017,
+  "arxiv": "1703.06907",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/1703.06907v1",
+  "source_pdf_sha256": "3fc98c5f4cea050686d45858e647e1b704492121fdae80f8fcd5d560c107f11f",
+  "source_url": "https://arxiv.org/abs/1703.06907v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Robot Manipulation",
+    "Imitation Learning",
+    "Deformable Object Manipulation",
+    "Reinforcement Learning",
+    "Sim-to-Real"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "861e32671b2bc166a9d06c3b0c28817ea93ba31488ff1a602d833457997b4c3b",
+      "source_path": "papers/arxiv_1703.06907/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/e1533942de0f4913933833ed.json",
+      "sha256": "ffa4da453ef2996ae240fc0158b5b2e77d9feaaa4a0830aec3d429c011242bad",
+      "source_path": "papers/arxiv_1703.06907/ai/codex/e1533942de0f4913933833ed.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://sites.google.com/view/"
+}

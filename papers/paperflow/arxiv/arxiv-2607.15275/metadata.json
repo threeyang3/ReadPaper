@@ -1,0 +1,58 @@
+{
+  "id": "arxiv:2607.15275",
+  "title": "RoboTTT: Context Scaling for Robot Policies",
+  "authors": [
+    "Yunfan Jiang",
+    "Yevgen Chebotar",
+    "Ruijie Zheng",
+    "Fengyuan Hu",
+    "Yunhao Ge",
+    "Jimmy Wu",
+    "Tianyuan Dai",
+    "Scott Reed",
+    "Li Fei-Fei",
+    "Yuke Zhu",
+    "Linxi \"Jim\" Fan"
+  ],
+  "year": 2026,
+  "arxiv": "2607.15275",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2607.15275v1",
+  "source_pdf_sha256": "6e3cbcbc0ab4db0c20e693c905c9ff4e7f7afe726b15f8fb6dc3a6d7415e4ca0",
+  "source_url": "https://arxiv.org/abs/2607.15275v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Imitation Learning",
+    "Vision Language Action",
+    "Robot Manipulation",
+    "Robot Foundation Models"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-18.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "05fa265c64c35ee345b7a73d1fc257d486d7027818cbb4364e3e9c76bc4c1e50",
+      "source_path": "papers/arxiv_2607.15275/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/c55044e484c850ad6cf255e0.json",
+      "sha256": "607677f58dd133ed81068d9e7527522b80fd65cf2a5622d78dc202f3bb730c93",
+      "source_path": "papers/arxiv_2607.15275/ai/codex/c55044e484c850ad6cf255e0.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://research.nvidia.com/labs/gear/robottt/",
+  "code_url": "https://github.com/fla-org/flash-linear-attention"
+}

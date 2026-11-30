@@ -1,0 +1,55 @@
+{
+  "id": "arxiv:2401.18084",
+  "title": "Binding Touch to Everything: Learning Unified Multimodal Tactile Representations",
+  "authors": [
+    "Fengyu Yang",
+    "Chao Feng",
+    "Ziyang Chen",
+    "Hyoungseob Park",
+    "Daniel Wang",
+    "Yiming Dou",
+    "Ziyao Zeng",
+    "Xien Chen",
+    "Rit Gangopadhyay",
+    "Andrew Owens",
+    "Alex Wong"
+  ],
+  "year": 2024,
+  "arxiv": "2401.18084",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2401.18084v1",
+  "source_pdf_sha256": "33c8430569d609e19e7921dd37d9a88a5c9b2fcdb44482ac06eb271941661a25",
+  "source_url": "https://arxiv.org/abs/2401.18084v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Tactile Sensing",
+    "Imitation Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "c5e797e203821bf164205e8a6341eed444218e249170bf1e80110a07c5130fc8",
+      "source_path": "papers/arxiv_2401.18084/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/f59052d96b453364116e83cb.json",
+      "sha256": "523c64d50717752fa1f5c1f9300851e6342f7ffd52be2fbbb82f2495261a6060",
+      "source_path": "papers/arxiv_2401.18084/ai/codex/f59052d96b453364116e83cb.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://cfeng16.github.io/UniTouch/"
+}

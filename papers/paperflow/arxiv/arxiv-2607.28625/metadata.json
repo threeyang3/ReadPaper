@@ -1,0 +1,65 @@
+{
+  "id": "arxiv:2607.28625",
+  "title": "ACE-Data-0: Human-Centric Ambient Capture as Embodied Data Engine",
+  "authors": [
+    "Yukang Cao",
+    "Haozhe Xie",
+    "Beichen Wen",
+    "Runmao Yao",
+    "Yinghao Liu",
+    "Yue Huang",
+    "Zhichao Liao",
+    "Yunxiang Wang",
+    "Haiheng Liu",
+    "Xingshun Tian",
+    "Dawei Su",
+    "Long Zhuo",
+    "Dacheng Tao",
+    "Xiaogang Wang",
+    "Liang Pan",
+    "Ziwei Liu"
+  ],
+  "year": 2026,
+  "arxiv": "2607.28625",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2607.28625v1",
+  "source_pdf_sha256": "21fc475d454efd01d3d3adb8b0a449e6a234d2ecad93b83c5e0136c376d30988",
+  "source_url": "https://arxiv.org/abs/2607.28625v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Embodied Intelligence",
+    "Tactile Sensing",
+    "Vision Language Action",
+    "World Models",
+    "Imitation Learning",
+    "Dexterous Manipulation",
+    "Reinforcement Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-08-02.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "c633638ce3b0f756e5b7960da290dadaceccc69c4d76b5364fe1a506c18727ff",
+      "source_path": "papers/arxiv_2607.28625/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/f07131c1319eefc81e7af907.json",
+      "sha256": "34eee2c1a0061cc42dec08fed16749abf99c0d0431f69b6fcc407857442f1bf3",
+      "source_path": "papers/arxiv_2607.28625/ai/codex/f07131c1319eefc81e7af907.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://ace-data-engine.github.io/ACE-Data-0/"
+}

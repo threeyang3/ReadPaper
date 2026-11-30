@@ -1,0 +1,57 @@
+{
+  "id": "arxiv:2607.14021",
+  "title": "Industrial Dexterity Benchmark: A Hardware-Software Benchmarking Platform for Industrial Dexterous Manipulation",
+  "authors": [
+    "Honglu He",
+    "Jacob Laufer",
+    "Zhiwu Zheng",
+    "David Elkan-gonzalez",
+    "Raman Goyal",
+    "Xinyi Li",
+    "Su Lu",
+    "Mishek Musa",
+    "Berke Saat",
+    "Nicolas Tan",
+    "Colm Prendergast"
+  ],
+  "year": 2026,
+  "arxiv": "2607.14021",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2607.14021v1",
+  "source_pdf_sha256": "cc5b8fef70e59dad9b55b96ca1abdcbd7fa380b9402e1d7e0c47beebc3f1ed5d",
+  "source_url": "https://arxiv.org/abs/2607.14021v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Imitation Learning",
+    "Diffusion Policy",
+    "Dexterous Manipulation",
+    "Teleoperation"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "1c84f1f11b3c6233c588e5573bb639dfa7e6b5b8b8af20c0c462c39f6c780606",
+      "source_path": "papers/arxiv_2607.14021/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/35b07846d14270cfcb89559d.json",
+      "sha256": "a1a85eddad734e3f5918bb9fc9e8ea205a112587cbd68d1e5a3e932fd2972652",
+      "source_path": "papers/arxiv_2607.14021/ai/codex/35b07846d14270cfcb89559d.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "code_url": "https://github.com/adi-innersource/"
+}

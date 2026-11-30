@@ -1,0 +1,95 @@
+{
+  "id": "arxiv:2504.16054",
+  "title": "$π_{0.5}$: a Vision-Language-Action Model with Open-World Generalization",
+  "authors": [
+    "Physical Intelligence",
+    "Kevin Black",
+    "Noah Brown",
+    "James Darpinian",
+    "Karan Dhabalia",
+    "Danny Driess",
+    "Adnan Esmail",
+    "Michael Equi",
+    "Chelsea Finn",
+    "Niccolo Fusai",
+    "Manuel Y. Galliker",
+    "Dibya Ghosh",
+    "Lachy Groom",
+    "Karol Hausman",
+    "Brian Ichter",
+    "Szymon Jakubczak",
+    "Tim Jones",
+    "Liyiming Ke",
+    "Devin LeBlanc",
+    "Sergey Levine",
+    "Adrian Li-Bell",
+    "Mohith Mothukuri",
+    "Suraj Nair",
+    "Karl Pertsch",
+    "Allen Z. Ren",
+    "Lucy Xiaoyang Shi",
+    "Laura Smith",
+    "Jost Tobias Springenberg",
+    "Kyle Stachowicz",
+    "James Tanner",
+    "Quan Vuong",
+    "Homer Walke",
+    "Anna Walling",
+    "Haohuan Wang",
+    "Lili Yu",
+    "Ury Zhilinsky"
+  ],
+  "year": 2025,
+  "arxiv": "2504.16054",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2504.16054v1",
+  "source_pdf_sha256": "6a1029fd8ab6944b74cf22f5e5d30e60bc15699d964b2900af799b807a34b64c",
+  "source_url": "https://arxiv.org/abs/2504.16054v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Vision Language Action",
+    "Robot Manipulation",
+    "Imitation Learning",
+    "Dexterous Manipulation",
+    "Reinforcement Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical claude/mimo-v2.5 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "9de39a84acf566767bf87b4ed7a1f8c323f1efde54492d37260e50840654a198",
+      "source_path": "papers/arxiv_2504.16054/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/claude/37b1052055e804a30d7c842f.json",
+      "sha256": "78ce3d1b95ad884f54c57e32c462ba79406deac1a6eca2d1f37cff83d2b98762",
+      "source_path": "papers/arxiv_2504.16054/ai/claude/37b1052055e804a30d7c842f.json"
+    },
+    {
+      "kind": "community",
+      "path": "records/community/threeyang3/ann-0de2fd807b3b4a2d863196880dc93292/r1.json",
+      "sha256": "6060e255ed71fe0fa54396d4dd5665457bfbb16d262e3dd15647bde80a6c4243",
+      "source_path": "papers/arxiv_2504.16054/community/threeyang3/ann-0de2fd807b3b4a2d863196880dc93292/r1.json"
+    },
+    {
+      "kind": "community",
+      "path": "records/community/threeyang3/ann-3a5a561fdf4c420d93a9235fddfb1047/r1.json",
+      "sha256": "f29eb8bab66f2adf435cdd9143528a46e6c8cb4f2c3381e899dba5284910ef0d",
+      "source_path": "papers/arxiv_2504.16054/community/threeyang3/ann-3a5a561fdf4c420d93a9235fddfb1047/r1.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://pi.website/blog/pi05"
+}

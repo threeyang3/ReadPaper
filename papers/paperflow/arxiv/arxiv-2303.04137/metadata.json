@@ -1,0 +1,55 @@
+{
+  "id": "arxiv:2303.04137",
+  "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+  "authors": [
+    "Cheng Chi",
+    "Zhenjia Xu",
+    "Siyuan Feng",
+    "Eric Cousineau",
+    "Yilun Du",
+    "Benjamin Burchfiel",
+    "Russ Tedrake",
+    "Shuran Song"
+  ],
+  "year": 2023,
+  "arxiv": "2303.04137",
+  "arxiv_version": "v5",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2303.04137v5",
+  "source_pdf_sha256": "b65c474b696a4802d8f1457d86b637ce2c5521412570d3aa928cd54563babc8f",
+  "source_url": "https://arxiv.org/abs/2303.04137v5",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Imitation Learning",
+    "Robot Manipulation",
+    "Diffusion Policy"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-16.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v5.json",
+      "sha256": "29004d82d8acd753f7c3aa1e8448be1a738e0aaf1ef5358872ea7d7d9df497aa",
+      "source_path": "papers/arxiv_2303.04137/raw/v5.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/83a560da9ef22c9252ceb4ce.json",
+      "sha256": "43311fb8f2e527d2eac2643290eca1e3f172ce8843be701f4faf919fa6f1c867",
+      "source_path": "papers/arxiv_2303.04137/ai/codex/83a560da9ef22c9252ceb4ce.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://diffusion-policy.cs.columbia.edu/",
+  "code_url": "https://github.com/real-stanford/diffusion_policy",
+  "journal": "The International Journal of Robotics Research (2024); Robotics: Science and Systems (2023)"
+}

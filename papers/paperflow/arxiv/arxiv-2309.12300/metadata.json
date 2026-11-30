@@ -1,0 +1,52 @@
+{
+  "id": "arxiv:2309.12300",
+  "title": "See to Touch: Learning Tactile Dexterity through Visual Incentives",
+  "authors": [
+    "Irmak Guzey",
+    "Yinlong Dai",
+    "Ben Evans",
+    "Soumith Chintala",
+    "Lerrel Pinto"
+  ],
+  "year": 2023,
+  "arxiv": "2309.12300",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2309.12300v1",
+  "source_pdf_sha256": "7c985af1256a781a2f5f51bec9591a92935586cf3cc852fb4d6f82d86665abca",
+  "source_url": "https://arxiv.org/abs/2309.12300v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Dexterous Manipulation",
+    "Tactile Sensing",
+    "Contact Rich Manipulation",
+    "Imitation Learning",
+    "Reinforcement Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "377697bfb7b9682893ce05bb98b4b633b051b66f668d694e51177d1111347ef8",
+      "source_path": "papers/arxiv_2309.12300/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/03b68055c7209ff5cce71ed4.json",
+      "sha256": "62dad864a1291e8817620f31879dbefbef84c283bcd9b11113e6dc7e0efaba0d",
+      "source_path": "papers/arxiv_2309.12300/ai/codex/03b68055c7209ff5cce71ed4.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://see-to-touch.github.io/"
+}

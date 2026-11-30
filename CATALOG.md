@@ -24,3 +24,46 @@
 
 分类是导航而非封闭枚举。交叉论文只在一个主目录中存放，通过标签建立次级索引。
 
+## 历史公共分析
+
+从 ArXiv-data 迁入的 37 份历史 AI 分析按论文编号倒序排列。点击题名可阅读分节正文及原始记录。跨专题检索见[完整论文目录](catalog.json)和[统一分析索引](analysis-index.json)。[来源与署名](provenance/ArXiv-data/README.md)
+
+| 论文 ID | 题名与分析 | 来源记录的模型 |
+| --- | --- | --- |
+| arxiv:2607.28625 | [ACE-Data-0: Human-Centric Ambient Capture as Embodied Data Engine](papers/paperflow/arxiv/arxiv-2607.28625/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2607.24744 | [Data Pyramid for Embodied Manipulation](papers/paperflow/arxiv/arxiv-2607.24744/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2607.22535 | [Robot-Factored World Models via Robot Rendering](papers/paperflow/arxiv/arxiv-2607.22535/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2607.22530 | [ViTacWorld: Scaling Visuo-Tactile World Models for Contact-Rich Robot Manipulation](papers/paperflow/arxiv/arxiv-2607.22530/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2607.20345 | [Closing the Lab-to-Store Gap: A Data-Efficient Post-Training and Experience-Driven Learning VLA Framework for Retail Humanoids](papers/paperflow/arxiv/arxiv-2607.20345/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2607.16187 | [Handroid: Bridging Dexterous Hand and Humanoid](papers/paperflow/arxiv/arxiv-2607.16187/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2607.16074 | [JoyNexus: Service-Oriented Multi-Tenant Post-Training for VLA Models](papers/paperflow/arxiv/arxiv-2607.16074/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2607.15275 | [RoboTTT: Context Scaling for Robot Policies](papers/paperflow/arxiv/arxiv-2607.15275/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2607.14021 | [Industrial Dexterity Benchmark: A Hardware-Software Benchmarking Platform for Industrial Dexterous Manipulation](papers/paperflow/arxiv/arxiv-2607.14021/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2606.13102 | [FTP-1: A Generalist Foundation Tactile Policy Across Tactile Sensors for Contact-Rich Manipulation](papers/paperflow/arxiv/arxiv-2606.13102/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2606.11184 | [TacForeSight: Force-Guided Tactile World Model for Contact-Rich Manipulation](papers/paperflow/arxiv/arxiv-2606.11184/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2603.05754 | [Safe-Night VLA: Seeing the Unseen via Thermal-Perceptive Vision-Language-Action Models for Safety-Critical Manipulation](papers/paperflow/arxiv/arxiv-2603.05754/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2504.16054 | [$π_{0.5}$: a Vision-Language-Action Model with Open-World Generalization](papers/paperflow/arxiv/arxiv-2504.16054/notes/explainer.zh-CN.md) | mimo-v2.5 |
+| arxiv:2502.12191 | [AnyTouch: Learning Unified Static-Dynamic Representation across Multiple Visuo-tactile Sensors](papers/paperflow/arxiv/arxiv-2502.12191/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2501.09747 | [FAST: Efficient Action Tokenization for Vision-Language-Action Models](papers/paperflow/arxiv/arxiv-2501.09747/notes/explainer.zh-CN.md) | mimo-v2.5 |
+| arxiv:2410.24164 | [$π_0$: A Vision-Language-Action Flow Model for General Robot Control](papers/paperflow/arxiv/arxiv-2410.24164/notes/explainer.zh-CN.md) | mimo-v2.5 |
+| arxiv:2406.09246 | [OpenVLA: An Open-Source Vision-Language-Action Model](papers/paperflow/arxiv/arxiv-2406.09246/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2405.12213 | [Octo: An Open-Source Generalist Robot Policy](papers/paperflow/arxiv/arxiv-2405.12213/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2401.18084 | [Binding Touch to Everything: Learning Unified Multimodal Tactile Representations](papers/paperflow/arxiv/arxiv-2401.18084/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2310.08864 | [Open X-Embodiment: Robotic Learning Datasets and RT-X Models](papers/paperflow/arxiv/arxiv-2310.08864/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2309.12300 | [See to Touch: Learning Tactile Dexterity through Visual Incentives](papers/paperflow/arxiv/arxiv-2309.12300/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2307.15818 | [RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control](papers/paperflow/arxiv/arxiv-2307.15818/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2304.13705 | [Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware](papers/paperflow/arxiv/arxiv-2304.13705/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2303.04137 | [Diffusion Policy: Visuomotor Policy Learning via Action Diffusion](papers/paperflow/arxiv/arxiv-2303.04137/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2212.06817 | [RT-1: Robotics Transformer for Real-World Control at Scale](papers/paperflow/arxiv/arxiv-2212.06817/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2211.12498 | [Touch and Go: Learning from Human-Collected Vision and Touch](papers/paperflow/arxiv/arxiv-2211.12498/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2206.14176 | [DayDreamer: World Models for Physical Robot Learning](papers/paperflow/arxiv/arxiv-2206.14176/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2204.01691 | [Do As I Can, Not As I Say: Grounding Language in Robotic Affordances](papers/paperflow/arxiv/arxiv-2204.01691/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2111.00071 | [ReSkin: versatile, replaceable, lasting tactile skins](papers/paperflow/arxiv/arxiv-2111.00071/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2107.04034 | [RMA: Rapid Motor Adaptation for Legged Robots](papers/paperflow/arxiv/arxiv-2107.04034/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:2005.14679 | [DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor with Application to In-Hand Manipulation](papers/paperflow/arxiv/arxiv-2005.14679/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:1904.01201 | [Habitat: A Platform for Embodied AI Research](papers/paperflow/arxiv/arxiv-1904.01201/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:1901.08652 | [Learning agile and dynamic motor skills for legged robots](papers/paperflow/arxiv/arxiv-1901.08652/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:1810.10191 | [Making Sense of Vision and Touch: Self-Supervised Learning of Multimodal Representations for Contact-Rich Tasks](papers/paperflow/arxiv/arxiv-1810.10191/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:1808.00177 | [Learning Dexterous In-Hand Manipulation](papers/paperflow/arxiv/arxiv-1808.00177/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:1708.00922 | [Improved GelSight Tactile Sensor for Measuring Geometry and Slip](papers/paperflow/arxiv/arxiv-1708.00922/notes/explainer.zh-CN.md) | gpt-5.4 |
+| arxiv:1703.06907 | [Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World](papers/paperflow/arxiv/arxiv-1703.06907/notes/explainer.zh-CN.md) | gpt-5.4 |
