@@ -1,0 +1,39 @@
+{
+  "id": "doi:10.1109/IROS58592.2024.10801544",
+  "title": "Learning Generalizable Manipulation Policy with Adapter-Based Parameter Fine-Tuning",
+  "title_zh": "基于适配器参数微调的可泛化操作策略学习",
+  "authors": [
+    "Kai Lu",
+    "Kim Tien Ly",
+    "William Hebberd",
+    "Kaichen Zhou",
+    "Ioannis Havoutis",
+    "Andrew Markham"
+  ],
+  "year": 2024,
+  "conference": "IEEE/RSJ IROS 2024",
+  "doi": "10.1109/IROS58592.2024.10801544",
+  "paper_file": null,
+  "source_pdf": "https://kl-research.github.io/files/IROS_24_GeneralRobot_v1%20%2819%29.pdf",
+  "source_url": "https://doi.org/10.1109/IROS58592.2024.10801544",
+  "project_url": "https://kl-research.github.io/genrob",
+  "license": "未核实再分发许可",
+  "paper_license_check": "作者公开 PDF；公开仓库仅链接，不重新分发。",
+  "primary_category": "robotics/reinforcement-learning",
+  "tags": [
+    "cross-embodiment",
+    "SAC",
+    "LoRA",
+    "PEFT",
+    "IK",
+    "transfer learning",
+    "HIL-SERL"
+  ],
+  "read_status": "first-read-completed",
+  "date_first_read": "2026-11-30",
+  "analysis_scope": "原文 PDF 方法、表 I–III、图 9–11 与项目主页；与 SERL、HIL-SERL 原文对照；未独立复现。",
+  "notes": [
+    "notes/explainer.zh-CN.md",
+    "notes/dialogue.md"
+  ]
+}
