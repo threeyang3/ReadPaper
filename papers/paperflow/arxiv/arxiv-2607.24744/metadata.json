@@ -1,0 +1,78 @@
+{
+  "id": "arxiv:2607.24744",
+  "title": "Data Pyramid for Embodied Manipulation",
+  "authors": [
+    "Yifan Ye",
+    "Yankai Fu",
+    "Yaoxu Lv",
+    "Bohan Hou",
+    "Jun Cen",
+    "Lingdong Kong",
+    "Duo Zheng",
+    "Tianxing Chen",
+    "Jiaming Liu",
+    "Ziang Cao",
+    "Yunfan Lou",
+    "Wei Chow",
+    "Xian Sun",
+    "Yingshuo Wang",
+    "Kuangzhi Ge",
+    "Xiaowei Chi",
+    "Xidong Zhang",
+    "Zhibo Pang",
+    "Yiwu Zhong",
+    "Sirui Han",
+    "Zhihe Lu",
+    "Weihao Yuan",
+    "Qifeng Chen",
+    "Michael Yu Wang",
+    "Yao Mu",
+    "Ziwei Liu",
+    "Jianfei Yang",
+    "Ping Luo",
+    "Shanghang Zhang"
+  ],
+  "year": 2026,
+  "arxiv": "2607.24744",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2607.24744v1",
+  "source_pdf_sha256": "8eeed339a0c930dbae48815fccc991e70d19aa22b0a33ed4164d09e303c84141",
+  "source_url": "https://arxiv.org/abs/2607.24744v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Embodied Intelligence",
+    "Robot Manipulation",
+    "Vision Language Action",
+    "Tactile Sensing",
+    "Imitation Learning",
+    "Dexterous Manipulation",
+    "Reinforcement Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-29.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "ab7e8ecfcf048e97543f278925cc151686099dd4ddd19880aec0d95dce207452",
+      "source_path": "papers/arxiv_2607.24744/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/2c9899c380d31a61bc39c68f.json",
+      "sha256": "48cdad433ad521e06cdf0f95454c673732a6b1bfc1bbc654c232fad322939d19",
+      "source_path": "papers/arxiv_2607.24744/ai/codex/2c9899c380d31a61bc39c68f.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://huggingface.co/datasets/builddotai/"
+}

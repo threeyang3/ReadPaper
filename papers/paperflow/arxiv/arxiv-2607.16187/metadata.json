@@ -1,0 +1,57 @@
+{
+  "id": "arxiv:2607.16187",
+  "title": "Handroid: Bridging Dexterous Hand and Humanoid",
+  "authors": [
+    "Ruogu Li",
+    "Chenyang Ma",
+    "Sikai Li",
+    "Zhenyu Wei",
+    "Yunchao Yao",
+    "Haochen Shi",
+    "C. Karen Liu",
+    "Shuran Song",
+    "Mingyu Ding"
+  ],
+  "year": 2026,
+  "arxiv": "2607.16187",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2607.16187v1",
+  "source_pdf_sha256": "6af1ed342a930840af3eb6a2e9ab44ee0718c8f2cb53c65373c23c279b262b75",
+  "source_url": "https://arxiv.org/abs/2607.16187v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Dexterous Manipulation",
+    "Contact Rich Manipulation",
+    "Imitation Learning",
+    "Diffusion Policy",
+    "Reinforcement Learning",
+    "Teleoperation"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-20.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "b3b802850e2cb026c2e41b3c7e8e86d820833b46111f83c9865b3a838f988323",
+      "source_path": "papers/arxiv_2607.16187/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/efe886733d4758033e795629.json",
+      "sha256": "797fef03639a60d2d64d73cf83743e77bf946802ef47638c9001aca0c93eff54",
+      "source_path": "papers/arxiv_2607.16187/ai/codex/efe886733d4758033e795629.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://handroid.org"
+}

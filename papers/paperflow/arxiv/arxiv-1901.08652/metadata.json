@@ -1,0 +1,55 @@
+{
+  "id": "arxiv:1901.08652",
+  "title": "Learning agile and dynamic motor skills for legged robots",
+  "authors": [
+    "Jemin Hwangbo",
+    "Joonho Lee",
+    "Alexey Dosovitskiy",
+    "Dario Bellicoso",
+    "Vassilios Tsounis",
+    "Vladlen Koltun",
+    "Marco Hutter"
+  ],
+  "year": 2019,
+  "arxiv": "1901.08652",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/1901.08652v1",
+  "source_pdf_sha256": "c69eda2f422866925c3567ead246be231928af51dcdfa97f849222118d75ae45",
+  "source_url": "https://arxiv.org/abs/1901.08652v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Reinforcement Learning",
+    "Imitation Learning",
+    "Deformable Object Manipulation",
+    "Sim-to-Real"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "78de6ad13b2ee4ebaaf8f4621e46632deb6bbec4a82f5e475930448141c6a264",
+      "source_path": "papers/arxiv_1901.08652/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/38509b09b4971d7554f6d43f.json",
+      "sha256": "dfdcd4e672da8da8b2c9a83a17ea494685f3777aa2d4e77d88661d3ca4520c86",
+      "source_path": "papers/arxiv_1901.08652/ai/codex/38509b09b4971d7554f6d43f.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "doi": "10.1126/scirobotics.aau5872",
+  "project_url": "https://youtu.be/Ve9kWX_KXus",
+  "journal": "Science Robotics 4.26 (2019): eaau5872"
+}

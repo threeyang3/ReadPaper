@@ -1,0 +1,67 @@
+{
+  "id": "arxiv:2607.16074",
+  "title": "JoyNexus: Service-Oriented Multi-Tenant Post-Training for VLA Models",
+  "authors": [
+    "Haoran Sun",
+    "Wentao Zhang",
+    "Junyang Hua",
+    "Hedan Yang",
+    "Yongjian Guo",
+    "Yifei Zhang",
+    "Xiaolong Xiang",
+    "Mingxi Luo",
+    "Jing Long",
+    "Chen Zhao",
+    "Chen Zhou",
+    "Wanting Xu",
+    "Qiming Yang",
+    "Hui Zhang",
+    "Song Wang",
+    "Xiaodong Bai",
+    "Shuai Di",
+    "Xu Chu",
+    "Xiaotie Deng",
+    "Yicheng Gong",
+    "Junwu Xiong"
+  ],
+  "year": 2026,
+  "arxiv": "2607.16074",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2607.16074v1",
+  "source_pdf_sha256": "dba7e7a057fa0e36720621d68d9fca612ff8e45e08d08b86dc79f2b61cebaad8",
+  "source_url": "https://arxiv.org/abs/2607.16074v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Vision Language Action",
+    "Embodied Intelligence",
+    "Imitation Learning",
+    "Reinforcement Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-20.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "1295596337498419bceae7cebb177222b1617c48a706ea1f81c01397894f6016",
+      "source_path": "papers/arxiv_2607.16074/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/4ce73108a360c5424e7449c0.json",
+      "sha256": "5149d2528fda8ac9022e00fbc4ff7b6b96e99f3c8ab7b545f0b0e1397ab6ac4e",
+      "source_path": "papers/arxiv_2607.16074/ai/codex/4ce73108a360c5424e7449c0.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://modelscope.cn/datasets/lerobot/libero"
+}

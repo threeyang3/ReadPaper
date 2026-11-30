@@ -1,0 +1,56 @@
+{
+  "id": "arxiv:2501.09747",
+  "title": "FAST: Efficient Action Tokenization for Vision-Language-Action Models",
+  "authors": [
+    "Karl Pertsch",
+    "Kyle Stachowicz",
+    "Brian Ichter",
+    "Danny Driess",
+    "Suraj Nair",
+    "Quan Vuong",
+    "Oier Mees",
+    "Chelsea Finn",
+    "Sergey Levine"
+  ],
+  "year": 2025,
+  "arxiv": "2501.09747",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2501.09747v1",
+  "source_pdf_sha256": "3739b31f5fecdde371509ff5bb13619979734e894a255a9b264253f4cc53934a",
+  "source_url": "https://arxiv.org/abs/2501.09747v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Dexterous Manipulation",
+    "Vision Language Action",
+    "Robot Manipulation",
+    "Imitation Learning",
+    "Reinforcement Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical claude/mimo-v2.5 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "83cf96e719cf2969dc8b4a35416b9173ca181e3a5da3f3e615d8d808188474d6",
+      "source_path": "papers/arxiv_2501.09747/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/claude/e78a4671f536bed82e78ef53.json",
+      "sha256": "2a7e6a3b8950ea0d74fc2338a9c9cd6e31cd106671c7d591193d575e6cd0e59a",
+      "source_path": "papers/arxiv_2501.09747/ai/claude/e78a4671f536bed82e78ef53.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://pi.website/research/fast"
+}

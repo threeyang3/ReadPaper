@@ -1,0 +1,49 @@
+{
+  "id": "arxiv:2607.20345",
+  "title": "Closing the Lab-to-Store Gap: A Data-Efficient Post-Training and Experience-Driven Learning VLA Framework for Retail Humanoids",
+  "authors": [
+    "Roger Sala Sisó",
+    "Tiago Silvério",
+    "Jakob Sand",
+    "Tran Nguyen Le"
+  ],
+  "year": 2026,
+  "arxiv": "2607.20345",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2607.20345v1",
+  "source_pdf_sha256": "a69631b5b009666d4a45cf3fc23092a582b5efab0e2f3db340f66cd986131aab",
+  "source_url": "https://arxiv.org/abs/2607.20345v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Embodied Intelligence",
+    "Vision Language Action",
+    "Imitation Learning",
+    "Reinforcement Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-23.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "6b5b3cafb992657af225c84e2c530a6eaf1b5ba1ebe59c07902456bc93fcb866",
+      "source_path": "papers/arxiv_2607.20345/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/213fab0806f5be31c56e7aac.json",
+      "sha256": "9e1e028dfba127a6e385eb27959bb2e0a7d9bf097e759fb189af27093c1b816d",
+      "source_path": "papers/arxiv_2607.20345/ai/codex/213fab0806f5be31c56e7aac.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md"
+}

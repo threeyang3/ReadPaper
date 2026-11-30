@@ -4,18 +4,26 @@ on:
   push:
     branches: [main]
     paths:
-      - 'papers/**/metadata.json'
-      - 'scripts/fetch_pdfs.py'
-      - 'scripts/build_catalog.py'
-      - 'tests/test_archive.py'
+      - 'papers/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'schemas/**'
+      - 'provenance/**'
+      - 'analysis-index.json'
+      - 'catalog.json'
+      - '.gitattributes'
       - '.github/workflows/archive-pdfs.yml'
   pull_request:
     branches: [main]
     paths:
-      - 'papers/**/metadata.json'
-      - 'scripts/fetch_pdfs.py'
-      - 'scripts/build_catalog.py'
-      - 'tests/test_archive.py'
+      - 'papers/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'schemas/**'
+      - 'provenance/**'
+      - 'analysis-index.json'
+      - 'catalog.json'
+      - '.gitattributes'
       - '.github/workflows/archive-pdfs.yml'
   workflow_dispatch:
 
@@ -24,7 +32,7 @@ permissions:
 
 concurrency:
   group: archive-pdfs-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   regression:
@@ -32,13 +40,12 @@ jobs:
     timeout-minutes: 4
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Offline downloader and catalog regressions
         run: python3 -m unittest discover -s tests -p 'test_*.py'
-      - name: Verify catalog can be generated deterministically
-        run: |
-          python3 scripts/build_catalog.py --write
-          python3 scripts/build_catalog.py --check
+      - name: Verify the submitted indexes match the records
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/build_catalog.py --check
 
   archive:
     needs: regression
@@ -49,16 +56,18 @@ jobs:
       contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Download and validate licensed source PDFs
         run: python3 scripts/fetch_pdfs.py
       - name: Refresh machine-readable catalog
-        run: python3 scripts/build_catalog.py --write
+        run: |
+          python3 scripts/build_catalog.py --write
+          python3 scripts/build_catalog.py --check
       - name: Commit new source PDFs and catalog if changed
         shell: bash
         run: |
           set -euo pipefail
-          git add -- catalog.json
+          git add -- catalog.json analysis-index.json
           # Sidecars are optional for legacy PDFs. Git pathspecs error when
           # an explicitly named pattern has no matches, so stage only files
           # that actually exist instead of treating "no new PDFs" as failure.
@@ -70,5 +79,5 @@ jobs:
           fi
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -m "docs(papers): archive original licensed PDFs and refresh catalog [skip ci]"
+              commit -m "Refresh paper archives and analysis indexes"
           git push

@@ -1,0 +1,63 @@
+{
+  "id": "arxiv:1808.00177",
+  "title": "Learning Dexterous In-Hand Manipulation",
+  "authors": [
+    "OpenAI",
+    "Marcin Andrychowicz",
+    "Bowen Baker",
+    "Maciek Chociej",
+    "Rafal Jozefowicz",
+    "Bob McGrew",
+    "Jakub Pachocki",
+    "Arthur Petron",
+    "Matthias Plappert",
+    "Glenn Powell",
+    "Alex Ray",
+    "Jonas Schneider",
+    "Szymon Sidor",
+    "Josh Tobin",
+    "Peter Welinder",
+    "Lilian Weng",
+    "Wojciech Zaremba"
+  ],
+  "year": 2018,
+  "arxiv": "1808.00177",
+  "arxiv_version": "v5",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/1808.00177v5",
+  "source_pdf_sha256": "da6ec44dd0941d674ec58334ff630f83d7bd19e6062ab2837ccfa0b3b94f6f73",
+  "source_url": "https://arxiv.org/abs/1808.00177v5",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Dexterous Manipulation",
+    "Reinforcement Learning",
+    "Deformable Object Manipulation",
+    "Sim-to-Real"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v5.json",
+      "sha256": "c2939e936ca27cb5e1df8ce1fcab2b66505b9c62022f12985ed2dbafede75a1e",
+      "source_path": "papers/arxiv_1808.00177/raw/v5.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/ee7fb1b19bb6e0a8ed3cd55b.json",
+      "sha256": "2df20f3767de2b8f376c4b658430faf26bf3118332736314362a622657b9c245",
+      "source_path": "papers/arxiv_1808.00177/ai/codex/ee7fb1b19bb6e0a8ed3cd55b.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://youtu.be/jwSbzNHGflM"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "arxiv:2607.22530",
+  "title": "ViTacWorld: Scaling Visuo-Tactile World Models for Contact-Rich Robot Manipulation",
+  "authors": [
+    "Yunao Huang",
+    "Shiyu Sang",
+    "Haotao Lu",
+    "Suting Ni",
+    "Shijie Wu",
+    "Ziyang Guo",
+    "Ye Shi",
+    "Jingya Wang"
+  ],
+  "year": 2026,
+  "arxiv": "2607.22530",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2607.22530v1",
+  "source_pdf_sha256": "b90f7804e4a95aa938ae35a74d4ebdcab56bb97e9bc7c85a2a8c42061ffb5641",
+  "source_url": "https://arxiv.org/abs/2607.22530v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Contact Rich Manipulation",
+    "World Models",
+    "Robot Manipulation",
+    "Tactile Sensing",
+    "Imitation Learning",
+    "Reinforcement Learning",
+    "Sim-to-Real"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-27.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "74165cb2816dc243cc77c2255b97ecaa65f61083eb7a6ee156d8e2c55b0a973a",
+      "source_path": "papers/arxiv_2607.22530/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/afc00f6935217e0a7848ee53.json",
+      "sha256": "0b21a941aac1d42cc3f4b99f7c0bfa727f3f242f7bb71bf95e156ae4b462e395",
+      "source_path": "papers/arxiv_2607.22530/ai/codex/afc00f6935217e0a7848ee53.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://vitacworld.github.io/"
+}

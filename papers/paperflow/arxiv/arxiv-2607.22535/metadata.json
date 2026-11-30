@@ -1,0 +1,49 @@
+{
+  "id": "arxiv:2607.22535",
+  "title": "Robot-Factored World Models via Robot Rendering",
+  "authors": [
+    "Byungjun Kim",
+    "Taeksoo Kim",
+    "Hyunsoo Cha",
+    "Hanbyul Joo"
+  ],
+  "year": 2026,
+  "arxiv": "2607.22535",
+  "arxiv_version": "v1",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2607.22535v1",
+  "source_pdf_sha256": "559ba2ac4c9fddaa59f49ba864a071f33354f56217589e5ce76357fc28cc5c33",
+  "source_url": "https://arxiv.org/abs/2607.22535v1",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Robot Manipulation",
+    "World Models",
+    "Imitation Learning",
+    "Reinforcement Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-27.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v1.json",
+      "sha256": "099494feaa459649fa4372770e4307505e6855ff5457c20f9a4bf50f3d6cb38f",
+      "source_path": "papers/arxiv_2607.22535/raw/v1.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/5f9ab02f3b033414bef2115e.json",
+      "sha256": "a411462d666c582d11599055ce6d09be7358b854e52a56534933f76de53a696f",
+      "source_path": "papers/arxiv_2607.22535/ai/codex/5f9ab02f3b033414bef2115e.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md"
+}

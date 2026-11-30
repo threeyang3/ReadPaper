@@ -1,0 +1,53 @@
+{
+  "id": "arxiv:2502.12191",
+  "title": "AnyTouch: Learning Unified Static-Dynamic Representation across Multiple Visuo-tactile Sensors",
+  "authors": [
+    "Ruoxuan Feng",
+    "Jiangyu Hu",
+    "Wenke Xia",
+    "Tianci Gao",
+    "Ao Shen",
+    "Yuhao Sun",
+    "Bin Fang",
+    "Di Hu"
+  ],
+  "year": 2025,
+  "arxiv": "2502.12191",
+  "arxiv_version": "v3",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2502.12191v3",
+  "source_pdf_sha256": "2047c175d033eb9079a5272a206158b98a7d2a36b7a0dc2508cdef94e9d6722f",
+  "source_url": "https://arxiv.org/abs/2502.12191v3",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Tactile Sensing",
+    "Imitation Learning",
+    "Reinforcement Learning"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v3.json",
+      "sha256": "ad78c86b8ed4278a54c7ea9508fc7cf6f7316d86dfad49dad5196557c1d0eb3d",
+      "source_path": "papers/arxiv_2502.12191/raw/v3.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/60d34d192f7ba680a6785514.json",
+      "sha256": "00af6ce3a7d5f7a188ab85029c32737b1d737e506edb6879d6b364f7630f1c5e",
+      "source_path": "papers/arxiv_2502.12191/ai/codex/60d34d192f7ba680a6785514.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://www.gelsight.com/gelsightmini/"
+}

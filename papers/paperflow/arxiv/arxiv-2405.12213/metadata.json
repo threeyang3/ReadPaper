@@ -1,0 +1,67 @@
+{
+  "id": "arxiv:2405.12213",
+  "title": "Octo: An Open-Source Generalist Robot Policy",
+  "authors": [
+    "Octo Model Team",
+    "Dibya Ghosh",
+    "Homer Walke",
+    "Karl Pertsch",
+    "Kevin Black",
+    "Oier Mees",
+    "Sudeep Dasari",
+    "Joey Hejna",
+    "Tobias Kreiman",
+    "Charles Xu",
+    "Jianlan Luo",
+    "You Liang Tan",
+    "Lawrence Yunliang Chen",
+    "Pannag Sanketi",
+    "Quan Vuong",
+    "Ted Xiao",
+    "Dorsa Sadigh",
+    "Chelsea Finn",
+    "Sergey Levine"
+  ],
+  "year": 2024,
+  "arxiv": "2405.12213",
+  "arxiv_version": "v2",
+  "paper_file": null,
+  "source_pdf": "https://arxiv.org/pdf/2405.12213v2",
+  "source_pdf_sha256": "73bff297cfafe523319162124e6b7f96919c0930e0a380f307255c4c7464ac93",
+  "source_url": "https://arxiv.org/abs/2405.12213v2",
+  "license": null,
+  "primary_category": "paperflow/arxiv",
+  "tags": [
+    "Embodied Intelligence",
+    "Diffusion Policy",
+    "Robot Manipulation",
+    "Imitation Learning",
+    "Deformable Object Manipulation"
+  ],
+  "read_status": "historical-analysis-imported",
+  "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-19.",
+  "feed_source": {
+    "repository": "threeyang3/ArXiv-data",
+    "commit": "2dd895b59f9d15084e83a02a7b097a2146fb5946"
+  },
+  "feed_records": [
+    {
+      "kind": "raw",
+      "path": "records/raw/v2.json",
+      "sha256": "0b1137bfefdeaedc81717d894a9821d1bacb04883f9e054db97643b0369dc6a9",
+      "source_path": "papers/arxiv_2405.12213/raw/v2.json"
+    },
+    {
+      "kind": "analysis",
+      "path": "records/ai/codex/ed26c6924ce77b39b4d13773.json",
+      "sha256": "28393c79bc9255e942480ddf2d09ac541d80545fcb02d6c5400526061a3aeb7a",
+      "source_path": "papers/arxiv_2405.12213/ai/codex/ed26c6924ce77b39b4d13773.json"
+    }
+  ],
+  "notes": [
+    "notes/explainer.zh-CN.md"
+  ],
+  "feed_reading_note": "notes/explainer.zh-CN.md",
+  "project_url": "https://octo-models.github.io",
+  "code_url": "https://github.com/"
+}
