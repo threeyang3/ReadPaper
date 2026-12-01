@@ -73,3 +73,27 @@ SERL（https://arxiv.org/abs/2401.16013）主要是真机样本效率，HIL-SERL
 建议统一外部接触 wrench 的物理单位、符号、参考点与坐标（TCP 或目标物体），先补偿偏置、工具重力和必要的惯性，再做坐标和力矩参考点转换、滤波及时间对齐。对齐任务相关的闭环响应，而非照搬不同机器人控制器的参数；可分别使用阻抗或导纳控制来逼近共同的末端交互行为。在此基础上进行直接迁移、全量 warm start、LoRA 的对照。目标 critic 需适配目标转移。先做安全的标准接触测试，再开展插孔。若动力学无法匹配，可考虑短历史编码、机器人条件变量或学习动作残差。先把测量和控制的确定性物理差异处理掉，不宜让 LoRA 承担全部标定和控制任务。
 
 推荐消融：无力觉、原始力觉、标准化力觉、标准化力觉+控制对齐；分别记录源域与目标域零样本表现、达到目标成功率的真实交互量、力峰值、卡滞率和人工介入。相关资料：[腕部工具交互力估计](https://doi.org/10.3390/s25216619)；[六维力传感器标定与串扰补偿](https://doi.org/10.3390/app15031510)。
+
+## 7. 影响力与后续文献调研（2026-12-01）
+
+- 学术认可：GenRob 获 IROS 2024 Environment Dynamics Matters Workshop Excellent Practice Award，非主会最佳论文奖。见[牛津 Wolfson College 官方新闻](https://www.wolfson.ox.ac.uk/news/wolfson-college-student-kai-lu-wins-two-robotics-awards-at-iros-2024/)和[共同作者论文列表](https://kimtienly.github.io/publications/)。
+- [项目页](https://kl-research.github.io/genrob)仍显示 Code & Data (Coming Soon)。ResearchGate、researchr 均显示 0 条引用记录，但索引不完备，不能作为实际总引用量；Google Scholar 请求受限，OpenAlex/Crossref/Semantic Scholar API 未能获取可靠结果。未检索到可确认的独立复现、实质性 Reddit 讨论或直接以 GenRob 为基线的后续改进。
+- 原作者技术谱系：ICRA 2023 [DecoupSkill](https://arxiv.org/abs/2303.04016)先以虚拟夹爪 SAC 与 QP 全身控制解耦任务和本体（未见柜子 51% 成功率，对照最高12%）；IROS 2024 GenRob 在此思路上引入 Adapter 和 IK 反馈。共同作者 Kim Tien Ly 的博士论文第 6.2 节讨论与 InteLiPlan 的集成（[论文](https://ora.ox.ac.uk/objects/uuid%3A3f19fb64-b3eb-43e5-a171-dc9b47d1d11f/files/dfj2363119#page=102)），不能视为已验证跨真机 RL 迁移。2026 RA-L InteLiPlan 侧重规划；共同作者另有 IROS 2026 [Gentle Robotic Goal-Oriented Non-Prehensile Manipulation via Reinforcement Learning and Object-Centric Admittance Control](https://doi.org/10.1109/IROS61738.2026.11777537)，目前仅核实书目，尚未确认是否直接继承 GenRob。
+- 原文许可更新：[牛津大学 ORA](https://ora.ox.ac.uk/objects/uuid%3Af08f03ed-6d9b-4440-8580-3c9662c61991)明确其接受稿（AAM）采用 CC BY。此许可仅确认 ORA 所载版本；本次仍保留外链，未下载该版本。
+
+### 独立相关研究（非已证实直接继承 GenRob）
+
+| 工作 | 实证 | 对 HIL-SERL 跨本体迁移的价值与限制 |
+|---|---|---|
+| [Latent Space Alignment](https://arxiv.org/abs/2406.01968), 2024 | sim-to-sim RL 迁移；模拟 Panda 到真机 xArm6 的 Lift 70%、PickPlace 60%，各10次，真机部署实验的源策略来自行为克隆（各100条示范），并非 RL | 共享潜空间及动力学一致性损失；目标域需非配对交互数据，但无需任务奖励或任务示范；未验证六维力精密操作 |
+| [CrossDex](https://arxiv.org/abs/2410.02479), ICLR 2025 | 四种训练手视觉策略80%，两种未见手35.2%；LEAP Hand 微调的多任务视觉策略 YCB 64.3% vs 从零43.6%，GRAB 74.0% vs 31.3%（仿真，Table 1–2）；真机有视频 | 统一观测/动作，多本体训练；PPO微调加 KL 对预训练策略正则，能直接参考用于旧技能继承 |
+| [Built Different](https://arxiv.org/html/2409.14896v2), 2024预印本/2025修订/ICRA 2026 | 阻抗教师到四种真实学生机器人（LBR Med/Panda/3D Gantry/duAro1），无学生训练数据，结构化触觉平均67% vs 原始触觉图像0%；Table II最佳模型各66.7/66.7/100/33.3%（每本体3个目标） | 力觉表征解耦控制接口；行为克隆、人机搬运、仅平移柔顺性，非精密装配RL |
+| [CEI](https://cross-embodiment-interface.github.io/), RA-L 2026 | Franka 到16种仿真本体；真实 UR5 配两种末端双向迁移6任务，每任务10次，平均成功70%，相对源策略82.4% | 几何功能相似性和轨迹重定向用于历史示范复用；非六维力RL权重迁移 |
+| [MARC / Transferring Contact, Not Just Motion](https://arxiv.org/abs/2606.15516), 2026年6月预印本 | [项目](https://transferring-contact-not-just-motion.github.io/)报告三种训练灵巧手平均抓取抬升44%→71%，去掉力觉消融75%→48%；未见Wuji_15无需微调；同一G1本体更换灵巧手，每训练手50条示范 | 通过系统辨识将原始 effort 校准为扭矩，再映射指尖力；统一力-位置接口和混合控制；flow matching模仿学习，非两台机械臂间RL迁移，代码待发布 |
+| [KITE](https://arxiv.org/html/2606.22113v2), 2026年10月修订 | 12个仿真任务-本体设置平均86.4%，最强对照10个支持设置53.3%（不同覆盖范围）；Wuji手搭载Tianji Marvin真机4任务，各10次，无目标任务示范及真机微调 | 接触意图策略与本体运动学解码分离；解码器需用目标运动学模型合成数据训练，未解决真实接触动力学 |
+| [DexFormer 2.0](https://arxiv.org/abs/2611.20273), 2026年11月预印本 | 4臂6手中训练18组合89.01%，6未见组合51.18%（单个臂/手均在训练中出现）；Flexiv真机两手蒸馏策略演示 | 运动学结构注意力、统一关节接口、Transformer-XL 历史推断动力学；依赖多本体仿真预训练，尚未验证单真机旧策略迁移精密装配 |
+
+2025在线发表的[接触丰富操作RL综述](https://doi.org/10.1177/09596518251350353)明确列出跨机器人策略迁移、动力学差异为未来方向。其引用的[Qu 等 2023](https://doi.org/10.1109/TII.2023.3242831)以动作高斯噪声模拟机器人精度差异，发现低精度训练向高精度迁移较好；不能视为真实异构机械臂迁移。
+
+建议：GenRob 保留为历史方法基线，HIL-SERL 为真机训练主体，优先比较全参数 warm start、KL 策略保持（参考 CrossDex）、LoRA、目标动力学对齐（参考 Latent Space Alignment）、力觉物理标准化/闭环交互对齐（参考 MARC 和 Built Different）。研究目标为从单一源真机学到的视觉+六维力精密技能，在目标真机达到相同任务成功率所需的交互量，含从零基线、成功率、接触峰值和人工介入量；当前检索未找到完全满足此组合条件的成熟方法，不能据此断言全球首次。
+
