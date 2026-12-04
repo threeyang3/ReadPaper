@@ -66,6 +66,23 @@ class UnifiedCatalogTests(unittest.TestCase):
         papers, index = catalog.build_indexes(self.root)
         return papers["papers"][0], index["entries"]
 
+    def test_unpublished_and_url_papers_keep_their_id_in_the_reading_index(self):
+        for uid in ("local:ed9754c0-8116-4d14-89a3-911fb9da645e", "url:0123456789abcdef"):
+            with self.subTest(uid=uid):
+                self.metadata.update(id=uid, arxiv_version=None, paper_file="paper.pdf")
+                self.put("paper.pdf", PDF)
+                self.put("notes/dialogue.md", b"Discussion")
+                web = packet("gemini-web")
+                web["paper_uid"] = uid
+                self.put("notes/paperflow/gemini-web.json", web)
+                paper, entries = self.build()
+                self.assertEqual(paper["paper_uid"], uid)
+                self.assertEqual({entry["paper_uid"] for entry in entries}, {uid})
+                web["pdf_sha256"] = "0" * 64
+                self.put("notes/paperflow/gemini-web.json", web)
+                with self.assertRaisesRegex(ValueError, "PDF hash"):
+                    self.build()
+
     def feed(self, records):
         self.metadata["feed_records"] = [
             {"kind": kind, "path": "records/" + name, "source_path": "papers/example/" + name,
