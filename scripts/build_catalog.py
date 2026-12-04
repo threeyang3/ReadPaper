@@ -12,6 +12,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SECTION_NAMES = ("problem", "contributions", "method", "experiments", "results", "limitations")
+PORTABLE_UID_RE = re.compile(r"(?:url:[0-9a-f]{16}|local:[0-9a-f]{8}-[0-9a-f]{4}-[45][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})")
 WEB_PROVIDERS = {"chatgpt-web", "gemini-web", "deepseek-web"}
 
 
@@ -154,7 +155,10 @@ def _web_entry(root, path, paper, declared_hash):
     # An earlier paper version can have a genuine historical analysis. A packet
     # claiming the local archived version must identify those exact PDF bytes.
     known_hash = paper["pdf_sha256"] or declared_hash
-    if (_valid_hash(known_hash) and _version(paper["arxiv_version"]) == packet["source_version"]
+    version = _version(paper["arxiv_version"])
+    if paper["arxiv_version"] is None and PORTABLE_UID_RE.fullmatch(paper["paper_uid"]):
+        version = 1
+    if (_valid_hash(known_hash) and version == packet["source_version"]
             and packet["pdf_sha256"] != known_hash):
         raise ValueError(f"Web analysis PDF hash disagrees with the archived version: {path}")
     return _entry(root, path, paper["paper_uid"], "web-analysis",
@@ -219,7 +223,7 @@ def build_indexes(root: Path = ROOT) -> tuple[dict, dict]:
         metadata_path.resolve().relative_to(root / "papers")
         data = _object(metadata_path)
         uid = str(data.get("id") or "").strip().casefold()
-        if not uid.startswith(("arxiv:", "doi:")) or uid in seen:
+        if not (uid.startswith(("arxiv:", "doi:")) or PORTABLE_UID_RE.fullmatch(uid)) or uid in seen:
             raise ValueError(f"Missing or duplicate paper ID: {metadata_path}")
         seen.add(uid)
         file_name = data.get("paper_file")

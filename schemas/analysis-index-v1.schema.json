@@ -14,7 +14,7 @@
         "additionalProperties": false,
         "required": ["paper_uid", "kind", "path", "sha256", "provider", "model", "analyzed_at", "source_version", "pdf_sha256", "sections"],
         "properties": {
-          "paper_uid": {"type": "string", "pattern": "^(arxiv|doi):.+$"},
+          "paper_uid": {"type": "string", "pattern": "^(?:(?:arxiv|doi):.+|(?:url:[0-9a-f]{16}|local:[0-9a-f]{8}-[0-9a-f]{4}-[45][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}))$"},
           "kind": {"enum": ["reading-note", "discussion", "feed-analysis", "web-analysis", "community"]},
           "path": {"type": "string", "pattern": "^papers/", "description": "Original Markdown, web packet, Feed AI record or public community revision."},
           "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of the original Git file. Native text and web packets use LF as in Git. Preserved Feed records hash the exact imported bytes."},

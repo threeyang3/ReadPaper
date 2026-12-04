@@ -2,7 +2,8 @@
 
 ## 1. 一篇论文一个目录
 
-- 首选主键 arXiv ID（如 arxiv-2503.03726）；无 arXiv ID 时使用 DOI 的稳定短名。
+- `metadata.json` 中的 `id` 是整篇论文的主键。已在 PaperFlow 登记的论文直接沿用其 `paper_uid`，包括 `url:<16 位十六进制>` 和 `local:<UUID>`。题名、目录名、PDF 校验和和版本号分别单独保存。
+- 直接在档案中首次收录时，有 arXiv 编号可用 `arxiv:2503.03726`，有 DOI 可用 `doi:10.5555/example`。两者均无时可先在 Zotero 通过 PaperFlow 自动编号，或一次性生成 UUIDv4 并加上 `local:` 前缀。保留这个值供今后引用；补充 DOI、改题或更换 PDF 均沿用已有主键。
 - 目录 \`papers/<primary-domain>/<topic>/<paper-id>/\`。
 - 论文更换版本时，在 metadata.json 更新 PDF version/source，并保留更新日期；不因标题变化重建目录。
 - 论文主目录中的 README.md 负责「它是什么、资料在哪里」；notes/explainer.zh-CN.md 负责完整分析；notes/dialogue.md 负责对话增量。
