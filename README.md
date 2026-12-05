@@ -11,6 +11,18 @@ ReadPaper 也是 PaperFlow 的公共论文分析仓库。按论文查阅时打�
 
 原 ArXiv-data 的公开记录已按论文归档。以 π0.5 为例，可以从[历史分析](papers/paperflow/arxiv/arxiv-2504.16054/notes/explainer.zh-CN.md)回到对应的原始记录。新增公共分析统一提交到本仓库。[数据格式与更新步骤](GUIDE.md#统一分析格式)
 
+## 论文阅览室
+
+[打开 ReadPaper 论文阅览室](https://readpaper-reader.threeyang9.workers.dev/)
+
+输入论文名、作者或正文关键词，可以按内容类型和研究方向筛选。打开论文可切换精读、讨论、AI 分析和公开批注，并查看原始图表与来源。
+
+公开网站在每次打开或刷新时读取 GitHub 上 `main` 分支的索引。新增或修订分析时，按[归档步骤](GUIDE.md#统一分析格式)将源文件与更新后的索引一起合并到 `main`，读者刷新即可看到。双击本机仓库的 `index.html` 也可以读取线上分析。
+
+要预览本地工作区，在仓库目录运行 `python3 -m http.server 8765 --bind 127.0.0.1`，打开 `http://127.0.0.1:8765/`。此时网页直接读取本地索引，包括尚未推送的分析。
+
+维护者修改阅览室界面后，可在已登录 Cloudflare Wrangler 的机器上运行 `sh scripts/deploy_reader.sh` 更新网站。部署包只包含网页及其静态资源。
+
 ## 专题精读
 
 | 领域 | 子方向 | 论文 | 首次阅读 | 档案 |
