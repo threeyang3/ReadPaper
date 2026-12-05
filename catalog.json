@@ -1824,6 +1824,33 @@
       ]
     },
     {
+      "paper_uid": "arxiv:2410.21845",
+      "title": "Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning",
+      "title_zh": "",
+      "authors": [
+        "Jianlan Luo",
+        "Charles Xu",
+        "Jeffrey Wu",
+        "Sergey Levine"
+      ],
+      "year": 2024,
+      "category": "cs.RO",
+      "tags": [],
+      "first_read": "2026-12-06",
+      "metadata_path": "papers/paperflow/reader/arxiv-2410.21845/metadata.json",
+      "pdf_path": null,
+      "pdf_state": "link-only",
+      "pdf_sha256": null,
+      "source_pdf": "https://arxiv.org/pdf/2410.21845v3",
+      "source_url": "https://arxiv.org/abs/2410.21845v3",
+      "arxiv_version": "v3",
+      "analysis_scope": null,
+      "notes": [
+        "papers/paperflow/reader/arxiv-2410.21845/notes/explainer.zh-CN.md",
+        "papers/paperflow/reader/arxiv-2410.21845/notes/dialogue.md"
+      ]
+    },
+    {
       "paper_uid": "arxiv:2503.03726",
       "title": "Active 6D Pose Estimation for Textureless Objects using Multi-View RGB Frames",
       "title_zh": "基于多视角 RGB 图像的无纹理物体主动六自由度位姿估计",
