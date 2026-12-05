@@ -1,0 +1,62 @@
+# 论文精读
+
+## 追问 · 实验设计
+
+<a id="paperflow-04a14a2ba12b26149aa7068e2fbae08e6cf3c2595aff60afbb8a5db18e0e1215"></a>
+
+**论文里的仿真实验是怎么设计的？**
+
+### 一、 核心结论：本文未进行仿真实验
+
+根据《TacForeSight: Force-Guided Tactile World Model for Contact-Rich Manipulation》提供的正文内容，**作者没有设计或开展任何仿真（Simulation）实验** [src-6, src-62, src-99]。论文中所有的模型训练数据采集、策略性能评估以及消融实验，均完全基于真实物理机器人平台（Real-robot / Real-world）进行 [src-62, src-63, src-75, src-96]：
+
+1. **摘要与引言明确指向真机评估**：摘要 [src-6] 与第 I 节引言 [src-11, src-12] 均指出，论文在 **5 项代表性接触密集型任务** 以及 **3 种执行过程中的动态扰动设置** 上进行真机实验评估（Real-robot experiments），并在 RTX 4090D GPU 上保持 20 Hz 实时推理频率 [src-6, src-11]。
+2. **第 IV 节实验设置仅包含真实硬件平台**：在第 IV-A-1 节（*Robotic Platform*）中，作者明确说明为了在真实机器人平台上评估该方法（To evaluate our method on a real robotic platform），搭建了完全基于实体机械臂与多模态传感器的实验系统，全文未提及任何物理仿真器或虚拟环境 [src-62]。
+3. **第 V 节结论重申真机验证**：第 V 节（*Conclusion*）总结指出，跨接触密集型任务与动态扰动的真机实验（Real-robot experiments）证明了该框架在接触调节与扰动恢复方面的有效性 [src-99]。
+
+### 二、 仿真与实物实验区分：文中实际开展的实物（真机）实验设计
+
+由于文中不存在仿真实验，以下依据 **第 IV 节（Experiments）** 整理作者实际设计的**实物（真机）实验方案**，以供对照参考 [src-58]：
+
+#### 1. 实物硬件平台与训练配置（第 IV-A 节）
+
+- **机械臂与末端执行器**：7 自由度 UFactory xArm7 机械臂，配备 Robotiq 2F-85 二指夹爪 [src-62]。
+- **多模态传感器配置**：
+  **视觉**：腕部安装的 Intel RealSense D435 相机（采集频率 30 Hz）[src-62]。
+
+  **力/力矩**：UFactory 六轴力/力矩传感器（采集频率 120 Hz）[src-62]。
+
+  **触觉**：双指指尖各安装一个 Xense 光学触觉传感器（采集频率 30 Hz），每个传感器输出 35×20 的 3D 标记点位移图以表征局部接触形变 [src-62]。
+- **训练数据与规模**：触觉世界模型（11.8M 参数）在 2,700 条力-触觉交互片段（包含特定任务示教与多样化接触交互数据）上训练 150k 步（λdyn=1.00，λsig=0.09）；随后冻结世界模型，训练下游流匹配策略（68.9M 参数），所有模型均在 8 张 NVIDIA A100 GPU 上训练 [src-63]。
+
+#### 2. 实物基准任务与动态扰动设置（第 IV-B 节，见 Fig. 3）
+
+- **5 项常规接触密集型任务（Nominal Settings）** [src-59, src-70, src-72]：
+  **花瓶擦拭（Vase Wiping / Wiping）**：长时程表面交互中维持稳定的滑动接触 [src-59, src-70]。
+
+  **刷卡（Card Swiping / Swiping）**：长时程表面交互中维持稳定的滑动接触 [src-59, src-70]。
+
+  **管件调整与插入（Tube Adjustment & Insertion / Adjustment）**：包含顺序对齐与受限接触操作 [src-59, src-70]。
+
+  **灯泡插入与旋转锁定（Bulb Insertion & Locking / Locking）**：包含顺序对齐与受限接触操作 [src-59, src-70]。
+
+  **柔性线缆插入（Wire Insertion / Insertion）**：需要精确接触控制以将柔性线插入插座 [src-59, src-70]。
+- **3 项过程扰动评估（Perturbation-Aware Evaluation）** [src-59, src-72]：
+  在任务执行中途人为引入外部干扰，包括 **擦拭过程中的高度扰动（Wiping-P）**、**刷卡过程中的角度扰动（Swiping-P）** 以及 **管件调整过程中的位姿扰动（Adjustment-P）** [src-59]。该设置下的策略使用常规示教与人工引入扰动后的恢复示教共同训练 [src-72]。
+
+#### 3. 评估指标与真机实验结果（第 IV-B-3 & IV-C-1 节，见 Table I）
+
+- **测试规模与评分规则**：每种方法在每项任务上均进行 **20 次独立真机试验（20 independent trials）**，汇报平均任务完成得分 [src-73]。其中 *Wiping* 和 *Swiping* 按完成交互长度与目标长度的比值计分；*Adjustment* 和 *Locking* 分两阶段（完成第一阶段得 50%，全部完成得 100%）；*Wire Insertion* 仅完全插入计为成功；扰动任务仅当成功从扰动中恢复并完成任务才计为成功 [src-73]。
+- **主实验结果（Table I）**：对比 DP、DP+Tactile+Force、KineDex、FoAR 和 RDP 五种基线 [src-60, src-64, src-65, src-66, src-67, src-68]。TacForeSight 在 5 项常规任务上平均完成得分为 **79.0%**，在 3 项动态扰动任务上平均得分为 **86.7%**（各项分别为 90%、85%、85%），均高于各基线方法 [src-76, src-77]。
+
+#### 4. 消融实验与表征分析（第 IV-C-2 & IV-D 节，见 Fig. 4、Fig. 5、Table II、Table III）
+
+- **世界模型条件模态消融（Table II）**：对比无外部条件、RGB 图像、机器人状态与腕部六轴力/力矩（Wrist Wrench）四种条件，腕部力/力矩在预测误差（MSE 0.017）、余弦相似度（0.992）和对称 KL 散度（0.009）上均取得最优 [src-82, src-88]。
+- **策略模块真机消融（Table III）**：在 Wiping、Wiping-P 和 Swiping-P 上各执行 **20 次真机试验**，对比平行融合、去除力条件、去除预测触觉特征、去除当前-未来交叉注意力以及去除自适应门控（去除后 Wiping-P 的平均恢复时间从 2.56 s 延长至 4.06 s）等变体 [src-84, src-91, src-92, src-93, src-94, src-95, src-96, src-97]。
+- **触觉潜空间表征分析（Fig. 4）**：通过 PCA 时序可视化表明，预测的未来触觉潜变量在关键接触状态转换前约 **200 ms** 即可显现出接触相关变化；在未见过的按压（pressing）、扭转（twisting）和滑动（sliding）交互片段上，t-SNE 可视化显示触觉编码器提取的表征形成了区分明显的聚类 [src-71, src-80, src-81]。
+
+— 2026-12-05 · gemini-web · Gemini
+
+PDF v1 · SHA-256 `aebe435c0b1e380379e3e440a5ce1c4bb8f4eba74bc5334517a09dc39cc1fd0a`
+
+<!-- paperflow-turn:04a14a2ba12b26149aa7068e2fbae08e6cf3c2595aff60afbb8a5db18e0e1215 -->

@@ -1409,7 +1409,9 @@
       "arxiv_version": "v1",
       "analysis_scope": "Historical codex/gpt-5.4 analysis dated 2026-07-18.",
       "notes": [
-        "papers/paperflow/arxiv/arxiv-2606.11184/notes/explainer.zh-CN.md"
+        "papers/paperflow/arxiv/arxiv-2606.11184/notes/explainer.zh-CN.md",
+        "papers/paperflow/arxiv/arxiv-2606.11184/notes/gpt-pro/dialogue.md",
+        "papers/paperflow/arxiv/arxiv-2606.11184/notes/gpt-pro/explainer.zh-CN.md"
       ]
     },
     {
