@@ -161,3 +161,13 @@ PDF v1 · SHA-256 `aebe435c0b1e380379e3e440a5ce1c4bb8f4eba74bc5334517a09dc39cc1f
 PDF v1 · SHA-256 `aebe435c0b1e380379e3e440a5ce1c4bb8f4eba74bc5334517a09dc39cc1fd0a`
 
 <!-- paperflow-turn:508facb6b05990bb6407d222db2aa05f24cad659f1d979378496255151ac9075 -->
+
+## 2026-12-06 · 接着刚才过程扰动的实验，作者用什么指标比较扰动后各策略的表现？请用一句话回答。
+
+作者采用每种策略在每项扰动任务中进行 20 次独立试验的成功率作为评价指标，只有成功恢复稳定接触并最终完成任务才计为成功。\[src-73\]
+
+[相关精读章节](explainer.zh-CN.md#paperflow-9b8ce6028745db80cb46589394440b605c1c54f1ead47b87c135a3b4b7e38325) · chatgpt-web · ChatGPT
+
+PDF v1 · SHA-256 `aebe435c0b1e380379e3e440a5ce1c4bb8f4eba74bc5334517a09dc39cc1fd0a`
+
+<!-- paperflow-turn:9b8ce6028745db80cb46589394440b605c1c54f1ead47b87c135a3b4b7e38325 -->
