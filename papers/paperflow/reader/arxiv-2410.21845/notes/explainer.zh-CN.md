@@ -447,6 +447,18 @@ PDF v3 · SHA-256 `547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab
 
 <!-- paperflow-turn:2ed667c76eabfa932555d785fe5c55a69be366a4deff5ec230a1c8dad7f1ec90 -->
 
+<a id="paperflow-1effc6fb2982916dcb67c39803ba7dbc093a2a35bcd3dc029f33f7f85a9ac605"></a>
+
+**接着刚才关于 HIL-SERL 人工纠正数据的回答，论文用哪组对照实验检验这些纠正是否有用？请用一句话回答。**
+
+作者在第4.5节（表1(b)）中，将包含在线人工纠正的 HIL-SERL 与使用200条离线演示但不提供在线人工纠正的 SERL 进行对比，发现后者成功率显著下降，验证了在线人工纠正的重要性。\[src-80\]\[src-99\]\[src-100\]
+
+— 2026-12-06 · chatgpt-web · ChatGPT
+
+PDF v3 · SHA-256 `547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab526`
+
+<!-- paperflow-turn:1effc6fb2982916dcb67c39803ba7dbc093a2a35bcd3dc029f33f7f85a9ac605 -->
+
 ## 追问 · 结果
 
 <a id="paperflow-fa6c4e6e5969ed72c49b640d64c6eac2fd85519f8d8d2ec52a731f1262a71514"></a>
