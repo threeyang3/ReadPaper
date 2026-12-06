@@ -459,6 +459,18 @@ PDF v3 · SHA-256 `547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab
 
 <!-- paperflow-turn:1effc6fb2982916dcb67c39803ba7dbc093a2a35bcd3dc029f33f7f85a9ac605 -->
 
+<a id="paperflow-6fc19e9f816f1a0c8321870b09d188aa42e67c9ec3670e3eae0e18c88ab3eb79"></a>
+
+**接着刚才表 1(b) 的实验，200 条离线演示属于哪组，对照的两组在训练时是否都允许在线人工纠正？请用一句话回答。**
+
+200 条离线演示属于 SERL 对照组，该组训练时不允许在线人工纠正，而 HIL-SERL 实验组通常使用 20–30 条离线演示，并允许训练过程中的在线人工纠正。\[src-100\]\[src-51\]
+
+— 2026-12-06 · chatgpt-web · ChatGPT
+
+PDF v3 · SHA-256 `547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab526`
+
+<!-- paperflow-turn:6fc19e9f816f1a0c8321870b09d188aa42e67c9ec3670e3eae0e18c88ab3eb79 -->
+
 ## 追问 · 结果
 
 <a id="paperflow-fa6c4e6e5969ed72c49b640d64c6eac2fd85519f8d8d2ec52a731f1262a71514"></a>
