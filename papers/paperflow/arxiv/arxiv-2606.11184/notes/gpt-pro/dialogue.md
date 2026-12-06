@@ -141,3 +141,13 @@ PDF v1 · SHA-256 `aebe435c0b1e380379e3e440a5ce1c4bb8f4eba74bc5334517a09dc39cc1f
 PDF v1 · SHA-256 `aebe435c0b1e380379e3e440a5ce1c4bb8f4eba74bc5334517a09dc39cc1fd0a`
 
 <!-- paperflow-turn:66e65996467cab21e841e1e7dd6e3335f4f7ae2a6942fbcbaa1c33c19bd43e67 -->
+
+## 2026-12-06 · 接着刚才关于 TacForeSight 预测误差的回答，论文怎样在实验中比较不同预测时长？请用一句话回答。
+
+论文未报告不同预测时长下的误差对比实验，仅通过固定预测时长下的条件模态消融实验评估预测质量，并在 Fig. 4(a) 中展示预测触觉潜在表征能够提前约 200 ms 反映接触状态变化。\[src-80\]\[src-88\]
+
+[相关精读章节](explainer.zh-CN.md#paperflow-f9bf88a092dabb41efe26eddb1ce04a7277b1fcc2c825347f19fb03871ddade1) · chatgpt-web · ChatGPT
+
+PDF v1 · SHA-256 `aebe435c0b1e380379e3e440a5ce1c4bb8f4eba74bc5334517a09dc39cc1fd0a`
+
+<!-- paperflow-turn:f9bf88a092dabb41efe26eddb1ce04a7277b1fcc2c825347f19fb03871ddade1 -->
