@@ -162,3 +162,15 @@ PDF v1 · SHA-256 `aebe435c0b1e380379e3e440a5ce1c4bb8f4eba74bc5334517a09dc39cc1f
 
 <!-- paperflow-turn:f9bf88a092dabb41efe26eddb1ce04a7277b1fcc2c825347f19fb03871ddade1 -->
 
+<a id="paperflow-508facb6b05990bb6407d222db2aa05f24cad659f1d979378496255151ac9075"></a>
+
+**TacForeSight 的真机实验中，作者用哪几种过程扰动测试接触恢复？请用一句话回答。**
+
+作者采用三种执行过程中的动态扰动测试接触恢复能力：花瓶擦拭时的高度扰动、卡片刷划时的角度扰动，以及管件调整与插入时的位姿扰动。\[src-59\]\[src-77\]
+
+— 2026-12-06 · chatgpt-web · ChatGPT
+
+PDF v1 · SHA-256 `aebe435c0b1e380379e3e440a5ce1c4bb8f4eba74bc5334517a09dc39cc1fd0a`
+
+<!-- paperflow-turn:508facb6b05990bb6407d222db2aa05f24cad659f1d979378496255151ac9075 -->
+
