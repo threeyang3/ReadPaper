@@ -131,3 +131,13 @@ PDF v1 · SHA-256 `aebe435c0b1e380379e3e440a5ce1c4bb8f4eba74bc5334517a09dc39cc1f
 PDF v1 · SHA-256 `aebe435c0b1e380379e3e440a5ce1c4bb8f4eba74bc5334517a09dc39cc1fd0a`
 
 <!-- paperflow-turn:dd21fdaeb76f8f9ff497b821a1c8af4080f8dc2083d28d0762af5cb9f869c189 -->
+
+## 2026-12-06 · TacForeSight 的实验中，作者用什么指标衡量未来触觉预测的误差？请用一句话回答。
+
+作者采用均方误差（MSE）、余弦相似度（Cosine Similarity）和对称 KL 散度（Symmetric KL Divergence），分别衡量未来触觉潜在表征的数值预测误差、方向一致性和分布一致性。\[src-88\]
+
+[相关精读章节](explainer.zh-CN.md#paperflow-66e65996467cab21e841e1e7dd6e3335f4f7ae2a6942fbcbaa1c33c19bd43e67) · chatgpt-web · ChatGPT
+
+PDF v1 · SHA-256 `aebe435c0b1e380379e3e440a5ce1c4bb8f4eba74bc5334517a09dc39cc1fd0a`
+
+<!-- paperflow-turn:66e65996467cab21e841e1e7dd6e3335f4f7ae2a6942fbcbaa1c33c19bd43e67 -->
