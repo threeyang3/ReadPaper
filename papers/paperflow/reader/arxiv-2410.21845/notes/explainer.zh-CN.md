@@ -471,6 +471,18 @@ PDF v3 · SHA-256 `547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab
 
 <!-- paperflow-turn:6fc19e9f816f1a0c8321870b09d188aa42e67c9ec3670e3eae0e18c88ab3eb79 -->
 
+<a id="paperflow-f1548aedf04f93dab846be4268cea7b809448e1c55d4d5ae815aabb5c92492e0"></a>
+
+**HIL-SERL 的真机实验中，作者怎样训练用于判断任务成功的奖励分类器？请用一句话回答。**
+
+作者通过 SpaceMouse 遥操作机器人，采集约200个成功图像样本和1000个失败图像样本并进行二分类标注，使用预训练 ResNet-10 与两层 MLP 构建奖励分类器，以交叉熵损失进行监督训练，评估集准确率通常超过95%。\[src-50\]\[src-240\]\[src-241\]
+
+— 2026-12-06 · chatgpt-web · ChatGPT
+
+PDF v3 · SHA-256 `547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab526`
+
+<!-- paperflow-turn:f1548aedf04f93dab846be4268cea7b809448e1c55d4d5ae815aabb5c92492e0 -->
+
 ## 追问 · 结果
 
 <a id="paperflow-fa6c4e6e5969ed72c49b640d64c6eac2fd85519f8d8d2ec52a731f1262a71514"></a>
