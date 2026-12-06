@@ -504,3 +504,17 @@ HIL-SERL对人工数据的利用机制也十分关键。
 PDF v3 · SHA-256 `547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab526`
 
 <!-- paperflow-turn:f702758e2b38854fd85d5a5b10b3080b55778e6ce6bd0fc6a16ef43241bcf75c -->
+
+## 2026-12-06 · HIL-SERL 的真机实验中，USB 插入任务是怎样布置的，作者用什么标准判定一次插入成功？请用两三句话说明，并指出哪些细节原文没有交代。
+
+在 USB 抓取与插入任务（USB Grasp-Insertion）中，作者将 USB 线缆自由放置于桌面，通过人工复位改变其初始位姿，要求机器人自主抓取连接器并插入主板对应的接口。\[src-51\]\[src-66\]\[src-97\]
+
+**成功判定标准为 USB 连接器完全插入接口，且夹爪已经释放。**\[src-66\]
+
+当前提供的原文未明确交代初始位姿的随机化范围、插入深度与姿态的具体容差、插入力阈值，以及是否通过电气连通性检测确认插入成功。
+
+[相关精读章节](explainer.zh-CN.md#paperflow-2ed667c76eabfa932555d785fe5c55a69be366a4deff5ec230a1c8dad7f1ec90) · chatgpt-web · ChatGPT
+
+PDF v3 · SHA-256 `547a4d5d9440a3f70a773798813db1c8a612f006a6994398bbee2a566daab526`
+
+<!-- paperflow-turn:2ed667c76eabfa932555d785fe5c55a69be366a4deff5ec230a1c8dad7f1ec90 -->
