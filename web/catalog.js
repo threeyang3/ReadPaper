@@ -14,6 +14,7 @@ const ReadPaperCatalog = (() => {
     "robotics/pose-estimation": "位姿估计",
     "robotics/reinforcement-learning": "强化学习",
     "paperflow/arxiv": "PaperFlow 归档",
+    "cs.RO": "机器人学",
   };
   const headings = {
     problem: "研究问题",
@@ -196,12 +197,107 @@ const ReadPaperCatalog = (() => {
       return null;
     }
   }
+  function readingStats(entry) {
+    if (!entry || !Array.isArray(entry.sections)) return { chars: 0, minutes: 0 };
+    let cjk = 0;
+    let words = 0;
+    for (const s of entry.sections) {
+      const plain = stripHeader(s.text || "")
+        .replace(/```[\s\S]*?```/g, " ")
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+        .replace(/[#>*_`|~]/g, " ");
+      const cjkMatches = plain.match(/[\u4e00-\u9fff\u3400-\u4dbf]/g);
+      cjk += cjkMatches ? cjkMatches.length : 0;
+      const latin = plain.replace(/[\u4e00-\u9fff\u3400-\u4dbf]/g, " ").trim();
+      if (latin) words += latin.split(/\s+/).length;
+    }
+    const chars = cjk + words;
+    const minutes = chars ? Math.max(1, Math.round(cjk / 420 + words / 220)) : 0;
+    return { chars, minutes };
+  }
+  function arxivHtmlRef(paper, entry) {
+    const uid = String(paper?.paper_uid || "");
+    const m = /^arxiv:(\d{4}\.\d{4,5})(?:v(\d+))?$/i.exec(uid);
+    if (!m || (entry?.paper_uid && entry.paper_uid !== uid)) return null;
+    const versions = [m[2], paper.arxiv_version, entry?.source_version]
+      .filter((v) => v != null && v !== "")
+      .map((v) => String(v).replace(/^v/i, ""));
+    const [number] = versions;
+    if (!/^[1-9]\d*$/.test(number) || versions.some((v) => v !== number))
+      return null;
+    const id = m[1], version = "v" + number;
+    return { id, version, url: "https://arxiv.org/html/" + id + version };
+  }
+  function arxivImageURL(ref, src) {
+    // Relative arXiv figure filenames belong under this exact HTML edition.
+    if (!ref || !src) return null;
+    try {
+      const prefix = ref.url + "/";
+      const url = new URL(src, prefix);
+      if (!url.href.startsWith(prefix) || url.search || url.hash) return null;
+      const file = url.href.slice(prefix.length);
+      return /^[a-z0-9_.\/-]+\.(?:png|jpe?g|webp|gif)$/i.test(file) ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
+  function scoreFigure(figureNumber, caption) {
+    const text = String(caption || "").toLowerCase();
+    const num = Number.parseInt(String(figureNumber || ""), 10);
+    let score = 0;
+    let kind = "figure";
+    if (num === 1) score += 26;
+    else if (num === 2) score += 18;
+    else if (num === 3) score += 10;
+    if (
+      /\b(overview|architecture|framework|pipeline|system|method|approach|workflow|diagram|illustration|teaser)\b/.test(
+        text,
+      )
+    ) {
+      score += 34;
+      kind = "architecture";
+    } else if (
+      /\b(result|comparison|ablation|performance|evaluation|benchmark|success rate|quantitative|qualitative)\b/.test(
+        text,
+      )
+    ) {
+      score += 20;
+      kind = "result";
+    }
+    if (text.length >= 40) score += 6;
+    return { score, kind };
+  }
+  function cleanHeadingText(raw) {
+    return String(raw ?? "")
+      .replace(/\\([.\\`*_{}[\]()#+\-!~])/g, "$1")
+      .replace(/\s*\[src-\d+\]/gi, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function isValidTocHeading(text, level = 2) {
+    const clean = cleanHeadingText(text);
+    if (!clean) return false;
+    if (level >= 3) {
+      // Reject standalone KPI numbers / durations / percentages like "100%" or "1–2.5 h".
+      const cjkCount = (clean.match(/[\u4e00-\u9fff\u3400-\u4dbf]/g) || []).length;
+      const latinWord = /[a-zA-Z]{3,}/.test(clean);
+      if (cjkCount < 2 && !latinWord) return false;
+    }
+    return true;
+  }
   return {
     kinds,
     topics,
     headings,
     stripHeader,
     recordTitle,
+    readingStats,
+    arxivHtmlRef,
+    arxivImageURL,
+    scoreFigure,
+    cleanHeadingText,
+    isValidTocHeading,
     load,
     filter,
     chooseEntry,

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="readpaper-archive" content="local" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <title>论文阅览室 · ReadPaper</title>
     <link rel="stylesheet" href="web/reader.css" />
     <script defer src="web/vendor/markdown-it.min.js"></script>
@@ -16,24 +16,48 @@
   <body>
     <a class="skip" href="#main">跳至正文</a>
     <header class="mast">
+      <div class="read-progress" id="read-progress" aria-hidden="true"></div>
       <div class="mast-inner">
         <a class="brand" href="#" aria-label="ReadPaper 首页"
           ><span class="bookmark" aria-hidden="true"><i></i><i></i><i></i></span
           >ReadPaper</a
         >
         <a class="home-nav" href="#">论文阅览室</a>
-        <a
-          class="repo"
-          href="https://github.com/threeyang3/ReadPaper"
-          target="_blank"
-          rel="noopener noreferrer"
-          >GitHub 仓库 <span aria-hidden="true">↗</span></a
-        >
+        <div class="mast-actions">
+          <div class="theme-switch" role="group" aria-label="阅读主题">
+            <button type="button" class="theme-btn" data-theme="light" title="浅色模式" aria-pressed="false">浅色</button>
+            <button type="button" class="theme-btn" data-theme="sepia" title="护眼纸张" aria-pressed="false">纸张</button>
+            <button type="button" class="theme-btn" data-theme="dark" title="深色模式" aria-pressed="false">深色</button>
+          </div>
+          <a
+            class="repo"
+            href="https://github.com/threeyang3/ReadPaper"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </div>
       </div>
     </header>
     <main id="main" tabindex="-1">
       <p class="loading" role="status">正在读取 ReadPaper 目录…</p>
     </main>
+    <button type="button" class="to-top" id="to-top" aria-label="回到顶部" hidden>↑</button>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="大图预览" hidden>
+      <div class="lightbox-backdrop"></div>
+      <div class="lightbox-panel">
+        <div class="lightbox-bar">
+          <span class="lightbox-caption" id="lightbox-caption"></span>
+          <div class="lightbox-actions">
+            <a class="source-link" id="lightbox-open" href="#" target="_blank" rel="noopener noreferrer">打开原图 ↗</a>
+            <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭预览">✕</button>
+          </div>
+        </div>
+        <div class="lightbox-stage">
+          <img id="lightbox-img" alt="" />
+        </div>
+      </div>
+    </div>
     <noscript
       >请启用 JavaScript，或打开仓库中的 CATALOG.md 阅读论文目录。</noscript
     >
