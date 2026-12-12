@@ -216,19 +216,31 @@ const ReadPaperCatalog = (() => {
     const minutes = chars ? Math.max(1, Math.round(cjk / 420 + words / 220)) : 0;
     return { chars, minutes };
   }
-  function arxivHtmlRef(paper) {
+  function arxivHtmlRef(paper, entry) {
     const uid = String(paper?.paper_uid || "");
     const m = /^arxiv:(\d{4}\.\d{4,5})(?:v(\d+))?$/i.exec(uid);
-    if (!m) return null;
-    const id = m[1];
-    const verRaw = m[2] || String(paper?.arxiv_version || "").replace(/^v/i, "");
-    const ver = /^\d+$/.test(verRaw) ? "v" + verRaw : "";
-    return {
-      id,
-      version: ver,
-      url: "https://arxiv.org/html/" + id + ver,
-      fallbackUrl: ver ? "https://arxiv.org/html/" + id : "",
-    };
+    if (!m || (entry?.paper_uid && entry.paper_uid !== uid)) return null;
+    const versions = [m[2], paper.arxiv_version, entry?.source_version]
+      .filter((v) => v != null && v !== "")
+      .map((v) => String(v).replace(/^v/i, ""));
+    const [number] = versions;
+    if (!/^[1-9]\d*$/.test(number) || versions.some((v) => v !== number))
+      return null;
+    const id = m[1], version = "v" + number;
+    return { id, version, url: "https://arxiv.org/html/" + id + version };
+  }
+  function arxivImageURL(ref, src) {
+    // Relative arXiv figure filenames belong under this exact HTML edition.
+    if (!ref || !src) return null;
+    try {
+      const prefix = ref.url + "/";
+      const url = new URL(src, prefix);
+      if (!url.href.startsWith(prefix) || url.search || url.hash) return null;
+      const file = url.href.slice(prefix.length);
+      return /^[a-z0-9_.\/-]+\.(?:png|jpe?g|webp|gif)$/i.test(file) ? url.href : null;
+    } catch {
+      return null;
+    }
   }
   function scoreFigure(figureNumber, caption) {
     const text = String(caption || "").toLowerCase();
@@ -282,6 +294,7 @@ const ReadPaperCatalog = (() => {
     recordTitle,
     readingStats,
     arxivHtmlRef,
+    arxivImageURL,
     scoreFigure,
     cleanHeadingText,
     isValidTocHeading,

@@ -88,13 +88,13 @@
 
   // Lightbox controls
   let lastFocusedBeforeLightbox = null;
-  function openLightbox(src, alt) {
+  function openLightbox(src, alt, original = src) {
     if (!lightbox || !lightboxImg) return;
     lastFocusedBeforeLightbox = document.activeElement;
     lightboxImg.src = src;
     lightboxImg.alt = alt || "";
     lightboxCaption.textContent = alt || "插图预览";
-    lightboxOpen.href = src;
+    lightboxOpen.href = original;
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
     lightboxClose?.focus();
@@ -241,6 +241,7 @@
 
   let archive, diagramLoader, tocObserver;
   let returnScroll = 0;
+  let searchTimer, disposeGallery;
 
   function disconnectTocObserver() {
     if (tocObserver) {
@@ -450,7 +451,6 @@
 
     const searchInput = document.getElementById("search");
     const clearBtn = document.getElementById("search-clear");
-    let searchTimer = null;
     const applyQuery = (value) => {
       const current = { ...filters(state()), query: value };
       history.replaceState(null, "", route(current));
@@ -468,9 +468,12 @@
       const val = e.target.value;
       clearBtn.hidden = !val;
       clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => applyQuery(val), 70);
+      searchTimer = setTimeout(() => {
+        if (searchInput.isConnected && !state().paper) applyQuery(val);
+      }, 70);
     });
     clearBtn.addEventListener("click", () => {
+      clearTimeout(searchTimer);
       searchInput.value = "";
       applyQuery("");
       searchInput.focus();
@@ -593,6 +596,8 @@
       const t = tokens[i],
         u = safeURL(t.attrGet("src"));
       if (!u) return esc(t.content);
+      // Remote Markdown images must not bypass the gallery's opt-in.
+      if (!repoPath(u)) return openLink(t.content || "查看外部图片", u.href);
       return `<a class="figure-link" href="${esc(u.href)}" target="_blank" rel="noopener noreferrer" data-lightbox="true"><img loading="lazy" alt="${esc(t.content)}" src="${esc(u.href)}"></a>`;
     };
 
@@ -724,8 +729,6 @@
     });
   }
 
-  const arxivCache = new Map();
-
   function cleanElementText(el) {
     if (!el) return "";
     const clone = el.cloneNode(true);
@@ -735,9 +738,12 @@
     return (clone.textContent || "").replace(/\s+/g, " ").trim();
   }
 
-  function parseArxivHtml(htmlText, pageUrl) {
-    const doc = new DOMParser().parseFromString(htmlText, "text/html");
-    const base = new URL(pageUrl);
+  function parseArxivHtml(htmlText, ref) {
+    // Inert template content is never attached to the reader. Only validated
+    // edition-specific image URLs and caption text leave this fragment.
+    const template = document.createElement("template");
+    template.innerHTML = htmlText;
+    const doc = template.content;
     // Extract top-level paper figures with original captions (no raw English prose dump).
     const seenUrls = new Set();
     const figures = [];
@@ -747,35 +753,21 @@
         fig.querySelector(":scope > figcaption") ||
         fig.querySelector("figcaption");
       const caption = cleanElementText(capEl);
-      const numMatch = /(?:Figure|Fig\.?)\s*([0-9]+[a-zA-Z]?)/i.exec(caption);
-      const figNum = numMatch ? numMatch[1] : String(figures.length + 1);
-      const imgEl = [...fig.querySelectorAll("img")].find((img) => {
-        const src = img.getAttribute("src") || "";
-        return src && !src.includes("/static/") && !src.startsWith("data:");
-      });
-      if (!imgEl) continue;
-      let resolved;
-      try {
-        resolved = new URL(imgEl.getAttribute("src"), base);
-      } catch {
-        continue;
-      }
-      if (
-        resolved.protocol !== "https:" ||
-        resolved.hostname !== "arxiv.org" ||
-        !resolved.pathname.startsWith("/html/")
-      ) {
-        continue;
-      }
-      if (seenUrls.has(resolved.href)) continue;
-      seenUrls.add(resolved.href);
+      const numMatch = /^(?:Figure|Fig\.?)\s*([0-9]+[a-zA-Z]?)/i.exec(caption);
+      if (!numMatch) continue;
+      const figNum = numMatch[1];
+      const src = [...fig.querySelectorAll("img")]
+        .map((img) => C.arxivImageURL(ref, img.getAttribute("src")))
+        .find(Boolean);
+      if (!src || seenUrls.has(src)) continue;
+      seenUrls.add(src);
       const { score, kind } = C.scoreFigure(figNum, caption);
       figures.push({
         number: figNum,
-        caption: caption || `Figure ${figNum}`,
-        src: resolved.href,
-        sourceUrl: pageUrl,
-        sourceLabel: "arXiv HTML 原图",
+        caption,
+        src,
+        sourceUrl: ref.url,
+        sourceLabel: `arXiv 原图 · ${ref.id}${ref.version}`,
         kind,
         score,
       });
@@ -785,35 +777,23 @@
         b.score - a.score ||
         Number.parseInt(a.number, 10) - Number.parseInt(b.number, 10),
     );
-    return { figures, pageUrl };
+    return figures;
   }
 
-  function fetchArxivSnapshot(paper) {
-    const ref = C.arxivHtmlRef(paper);
-    if (!ref) return Promise.resolve(null);
-    if (arxivCache.has(paper.paper_uid)) return arxivCache.get(paper.paper_uid);
-    const task = (async () => {
-      const urls = [ref.url, ref.fallbackUrl].filter(Boolean);
-      for (const target of urls) {
-        try {
-          const opts = { mode: "cors", credentials: "omit" };
-          if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
-            opts.signal = AbortSignal.timeout(12000);
-          }
-          const resp = await fetch(target, opts);
-          if (!resp.ok) continue;
-          const ct = resp.headers.get("content-type") || "";
-          if (!ct.includes("text/html")) continue;
-          const text = await resp.text();
-          return parseArxivHtml(text, resp.url || target);
-        } catch {
-          /* Try fallback URL or degrade gracefully when offline. */
-        }
-      }
-      return null;
-    })();
-    arxivCache.set(paper.paper_uid, task);
-    return task;
+  async function fetchArxivResource(url, image = false) {
+    const response = await fetch(url, {
+      mode: "cors",
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      redirect: "error",
+      signal: globalThis.AbortSignal?.timeout?.(12000),
+    });
+    const type = (response.headers.get("content-type") || "").split(";")[0].trim();
+    const validType = image ? /^image\/(png|jpeg|webp|gif)$/i.test(type) : type === "text/html";
+    if (!response.ok || response.url !== url || !validType) {
+      throw Error("无法核验当前论文版本的配图来源");
+    }
+    return image ? response.blob() : response.text();
   }
 
   function firstCleanParagraph(markdown) {
@@ -910,13 +890,10 @@
             continue;
           seen.add(resolved.href);
           localFigures.push({
-            number: String(localFigures.length + 1),
-            caption: match[1] || "论文图解",
+            caption: match[1] || "仓库图解",
             src: resolved.href,
-            sourceUrl: resolved.href,
-            sourceLabel: "仓库图解",
-            kind: "architecture",
-            score: 100 - localFigures.length,
+            sourceUrl: pathURL(entry.path).href,
+            sourceLabel: /自绘|原创/.test(match[1]) ? "仓库自绘图" : "仓库示意图",
           });
         }
       }
@@ -940,33 +917,105 @@
     );
   }
 
-  function renderFigureCards(figures, showAll) {
-    const visible = showAll ? figures : figures.slice(0, 4);
-    return visible
-      .map(
-        (fig) => `<figure class="figure-card">
-        <a class="figure-card-media" href="${esc(fig.src)}" data-lightbox="true" data-caption="${esc(`Figure ${fig.number} · ${fig.caption}`)}">
-          <img loading="lazy" src="${esc(fig.src)}" alt="${esc(fig.caption)}">
+  function renderFigureCards(figures) {
+    return figures.map((fig) => {
+      const original = Boolean(fig.number);
+      const label = original ? `Figure ${fig.number}` : fig.sourceLabel;
+      const caption = original ? fig.caption : `${label} · ${fig.caption}`;
+      return `<figure class="figure-card">
+        <a class="figure-card-media" href="${esc(fig.src)}" target="_blank" rel="noopener noreferrer" data-caption="${esc(caption)}">
+          <img loading="lazy" ${original ? "data-arxiv" : `src="${esc(fig.src)}"`} alt="${esc(fig.caption)}">
         </a>
         <figcaption class="figure-card-info">
-          <div class="figure-card-tag"><span>Figure ${esc(fig.number)}</span><span class="figure-card-kind">${esc(kindLabel(fig.kind))}</span></div>
-          <p class="figure-card-cap" title="${esc(fig.caption)}">${esc(fig.caption)}</p>
+          <div class="figure-card-tag"><span>${esc(label)}</span>${original ? `<span class="figure-card-kind">${esc(kindLabel(fig.kind))}</span>` : ""}</div>
+          <p class="figure-card-cap">${esc(fig.caption)}</p>
+          ${openLink(original ? fig.sourceLabel : "查看图解出处", fig.sourceUrl)}
         </figcaption>
-      </figure>`,
-      )
-      .join("");
+      </figure>`;
+    }).join("");
   }
 
-  function bindGalleryLightbox(container) {
-    container
-      .querySelectorAll('a.figure-card-media[data-lightbox="true"]')
-      .forEach((a) => {
-        a.addEventListener("click", (ev) => {
-          if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
+  function setupGallery(localFigures, ref) {
+    const gallery = document.getElementById("overview-figures");
+    if (!gallery) return;
+    if (!localFigures.length && !ref) {
+      document.getElementById("overview-figures-wrap").hidden = true;
+      return;
+    }
+    const hint = document.getElementById("figure-count-hint");
+    const toggle = document.getElementById("toggle-figures");
+    const load = document.getElementById("load-arxiv");
+    const figures = localFigures.slice();
+    const images = new Map();
+    let expanded = false, disposed = false;
+
+    // Browser image requests follow redirects implicitly. Fetch the visible
+    // edition's images with the same checks as its HTML, then display blobs.
+    async function loadImage(link, img) {
+      const src = link.href;
+      if (!images.has(src)) {
+        images.set(src, fetchArxivResource(src, true).then((blob) =>
+          disposed ? null : URL.createObjectURL(blob),
+        ));
+      }
+      try {
+        const url = await images.get(src);
+        if (!disposed && url) img.src = url;
+      } catch {
+        if (!disposed) link.textContent = "预览不可用，打开 arXiv 原图 ↗";
+      }
+    }
+
+    function renderGallery() {
+      const visible = expanded ? figures : figures.slice(0, 4);
+      gallery.innerHTML = renderFigureCards(visible);
+      toggle.hidden = figures.length <= 4;
+      toggle.setAttribute("aria-expanded", String(expanded));
+      toggle.textContent = expanded ? "收起多余配图" : `展开全部 ${figures.length} 张配图`;
+      gallery.querySelectorAll(".figure-card-media").forEach((link) => {
+        const img = link.querySelector("img");
+        if (img.hasAttribute("data-arxiv")) void loadImage(link, img);
+        link.addEventListener("click", (ev) => {
+          if (!img.getAttribute("src") || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0)
+            return;
           ev.preventDefault();
-          openLightbox(a.href, a.dataset.caption || a.querySelector("img")?.alt || "");
+          openLightbox(img.src, link.dataset.caption, link.href);
         });
       });
+    }
+
+    toggle.addEventListener("click", () => {
+      expanded = !expanded;
+      renderGallery();
+    });
+    hint.textContent = figures.length ? `仓库图解 ${figures.length} 张` : "";
+    renderGallery();
+    load?.addEventListener("click", async () => {
+      load.disabled = true;
+      hint.textContent = "正在从 arXiv 加载原图…";
+      try {
+        const html = await fetchArxivResource(ref.url);
+        if (disposed) return;
+        const originals = parseArxivHtml(html, ref);
+        figures.push(...originals);
+        hint.textContent = originals.length
+          ? `仓库图解 ${localFigures.length} 张 · arXiv 原图 ${originals.length} 张`
+          : "当前版本没有可核验图注的原图";
+        load.hidden = true;
+        renderGallery();
+      } catch {
+        if (disposed) return;
+        hint.textContent = "当前版本原图暂不可用";
+        load.disabled = false;
+      }
+    });
+    return () => {
+      disposed = true;
+      for (const image of images.values()) {
+        image.then((url) => { if (url) URL.revokeObjectURL(url); }, () => {});
+      }
+      images.clear();
+    };
   }
 
   function scrollSection(id) {
@@ -982,6 +1031,7 @@
       scrollSection(section);
       return;
     }
+    disposeGallery?.();
     renderedEntry = e?.path || "";
     document.title = (p.title_zh || p.title) + " · ReadPaper";
     const { html, toc } = e
@@ -998,7 +1048,7 @@
     const fontBtn = (key, label) =>
       `<button type="button" class="font-btn" data-font="${key}" aria-pressed="${String(activeFont === key)}">${label}</button>`;
     const localOverview = extractLocalOverview(p, e);
-    const arxivRef = C.arxivHtmlRef(p);
+    const arxivRef = C.arxivHtmlRef(p, e);
     const methodToc = toc.find((h) => /方法|method|框架/i.test(h.name));
     const resultToc = toc.find((h) => /结果|实验|result|experiment/i.test(h.name));
     const hasHighlights = localOverview.highlights.length > 0 && e?.kind !== "community";
@@ -1086,10 +1136,13 @@
         ${overviewCards.length ? `<div class="overview-grid">${overviewCards.join("")}</div>` : qaOnlyBanner}
         <div id="overview-figures-wrap">
           <div class="figure-gallery-head">
-            <span class="figure-gallery-title">核心论文配图 <small id="figure-count-hint">${localOverview.localFigures.length ? `已收录 ${localOverview.localFigures.length} 张` : arxivRef ? "正在从 arXiv HTML 加载论文原图…" : ""}</small></span>
-            <div id="figure-gallery-actions"></div>
+            <span class="figure-gallery-title">核心配图 <small id="figure-count-hint" role="status"></small></span>
+            <div id="figure-gallery-actions">
+              ${arxivRef ? `<button type="button" class="figure-toggle-btn" id="load-arxiv">从 arXiv 加载原图 · ${esc(arxivRef.version)}</button>` : ""}
+              <button type="button" class="figure-toggle-btn" id="toggle-figures" aria-controls="overview-figures" hidden></button>
+            </div>
           </div>
-          <div class="figure-gallery" id="overview-figures">${localOverview.localFigures.length ? renderFigureCards(localOverview.localFigures, false) : arxivRef ? '<p class="figure-status">正在获取 arXiv 官方论文原图…</p>' : ""}</div>
+          <div class="figure-gallery" id="overview-figures"></div>
         </div>
       </div>
     </details>`
@@ -1123,52 +1176,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    const figuresEl = document.getElementById("overview-figures");
-    const figuresWrap = document.getElementById("overview-figures-wrap");
-    if (figuresEl) bindGalleryLightbox(figuresEl);
-    if (!localOverview.localFigures.length && !arxivRef && figuresWrap) {
-      figuresWrap.hidden = true;
-    }
-
-    if (arxivRef && figuresEl) {
-      const currentKey = renderedEntry;
-      void fetchArxivSnapshot(p).then((snapshot) => {
-        if (renderedEntry !== currentKey) return;
-        const merged = [
-          ...localOverview.localFigures,
-          ...(snapshot?.figures || []),
-        ];
-        const hintEl = document.getElementById("figure-count-hint");
-        const actionsEl = document.getElementById("figure-gallery-actions");
-        if (!merged.length) {
-          if (figuresWrap) figuresWrap.hidden = true;
-          return;
-        }
-        if (figuresWrap) figuresWrap.hidden = false;
-        let expanded = false;
-        const renderGallery = () => {
-          if (!figuresEl) return;
-          figuresEl.innerHTML = renderFigureCards(merged, expanded);
-          bindGalleryLightbox(figuresEl);
-          if (hintEl) {
-            hintEl.textContent = `共 ${merged.length} 张${merged.length > 4 && !expanded ? "（优先展示前 4 张核心图）" : ""}`;
-          }
-          if (actionsEl) {
-            actionsEl.innerHTML =
-              merged.length > 4
-                ? `<button type="button" class="figure-toggle-btn" id="toggle-figures">${expanded ? "收起多余配图" : `展开全部 ${merged.length} 张原图`}</button>`
-                : "";
-            document
-              .getElementById("toggle-figures")
-              ?.addEventListener("click", () => {
-                expanded = !expanded;
-                renderGallery();
-              });
-          }
-        };
-        renderGallery();
-      });
-    }
+    disposeGallery = setupGallery(localOverview.localFigures, arxivRef);
 
     const prose = document.getElementById("prose");
     enhanceProseInteractions(prose);
@@ -1179,11 +1187,13 @@
   }
 
   function draw() {
+    clearTimeout(searchTimer);
     closeLightbox();
     const s = state(),
       p = archive.byId.get(s.paper);
     if (!s.paper) {
       const returning = Boolean(renderedEntry);
+      disposeGallery?.();
       renderedEntry = "";
       library();
       if (returning) window.scrollTo(0, returnScroll);
@@ -1196,6 +1206,7 @@
       );
     } else {
       disconnectTocObserver();
+      disposeGallery?.();
       renderedEntry = "";
       main.innerHTML = `<div class="empty"><h1>未找到这份记录</h1><a href="${esc(libraryRoute())}">返回论文目录</a></div>`;
       updateScrollUI();

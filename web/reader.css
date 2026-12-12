@@ -1320,6 +1320,11 @@ section.eqno {
   gap: 10px;
   margin-bottom: 10px;
 }
+#figure-gallery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 .figure-gallery-title {
   font-size: 13px;
   font-weight: 700;
@@ -1334,7 +1339,7 @@ section.eqno {
 }
 .figure-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 14px;
 }
 .figure-card {
@@ -1394,18 +1399,7 @@ section.eqno {
   font-size: 12px;
   line-height: 1.55;
   color: var(--muted);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.figure-status {
-  font-size: 12.5px;
-  color: var(--muted);
-  padding: 10px 14px;
-  border-radius: 8px;
-  border: 1px dashed var(--line-strong);
-  background: var(--surface);
+  overflow-wrap: anywhere;
 }
 .figure-toggle-btn {
   border: 1px solid var(--line-strong);

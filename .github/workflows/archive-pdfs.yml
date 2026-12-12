@@ -16,6 +16,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'web/**'
+      - 'index.html'
       - 'papers/**'
       - 'scripts/**'
       - 'tests/**'
@@ -46,6 +48,9 @@ jobs:
       - name: Verify the submitted indexes match the records
         if: github.event_name == 'pull_request'
         run: python3 scripts/build_catalog.py --check
+      - name: Offline reading room regressions
+        if: github.event_name == 'pull_request'
+        run: node --test tests/test_reader.cjs
 
   archive:
     needs: regression
