@@ -84,3 +84,48 @@ test("relative diagrams resolve at the original paper under a site subdirectory"
   assert.equal(catalog.url("javascript:alert(1)", base, root), null);
   assert.equal(catalog.url("/unrelated", base, root), null);
 });
+
+test("readingStats estimates Chinese and English reading length and maps cs.RO topic", () => {
+  assert.equal(catalog.topics["cs.RO"], "机器人学");
+  const stats = catalog.readingStats({
+    sections: [
+      {
+        heading: "method",
+        text: "---\ntitle: demo\n---\n# 标题\n这是一段用于测试中文阅读时长统计的示例内容，包含 English words 和 `code`。",
+      },
+    ],
+  });
+  assert.ok(stats.chars > 20);
+  assert.equal(stats.minutes, 1);
+  assert.deepEqual(catalog.readingStats(null), { chars: 0, minutes: 0 });
+});
+
+test("arxivHtmlRef and scoreFigure identify arXiv HTML URLs and prioritize overview figures", () => {
+  assert.deepEqual(
+    catalog.arxivHtmlRef({ paper_uid: "arxiv:2410.21845", arxiv_version: "v1" }),
+    {
+      id: "2410.21845",
+      version: "v1",
+      url: "https://arxiv.org/html/2410.21845v1",
+      fallbackUrl: "https://arxiv.org/html/2410.21845",
+    },
+  );
+  assert.equal(catalog.arxivHtmlRef({ paper_uid: "doi:10.1109/tro.2025.3562484" }), null);
+  const arch = catalog.scoreFigure("1", "Figure 1: Overview of our framework and system pipeline.");
+  const other = catalog.scoreFigure("7", "Figure 7: Additional workspace photos.");
+  assert.equal(arch.kind, "architecture");
+  assert.ok(arch.score > other.score);
+});
+
+test("cleanHeadingText and isValidTocHeading strip markdown escapes and reject bare metric headings", () => {
+  assert.equal(
+    catalog.cleanHeadingText("1\\. 消融实验：验证人工干预的必要性 [src-79]"),
+    "1. 消融实验：验证人工干预的必要性",
+  );
+  assert.equal(catalog.isValidTocHeading("1–2.5 h", 3), false);
+  assert.equal(catalog.isValidTocHeading("100%", 3), false);
+  assert.equal(catalog.isValidTocHeading("5.4 s", 3), false);
+  assert.equal(catalog.isValidTocHeading("1. 消融实验：验证人工干预的必要性", 3), true);
+  assert.equal(catalog.isValidTocHeading("Method Summary", 3), true);
+  assert.equal(catalog.isValidTocHeading("追问 · 实验设计", 2), true);
+});

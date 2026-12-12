@@ -14,6 +14,7 @@ const ReadPaperCatalog = (() => {
     "robotics/pose-estimation": "位姿估计",
     "robotics/reinforcement-learning": "强化学习",
     "paperflow/arxiv": "PaperFlow 归档",
+    "cs.RO": "机器人学",
   };
   const headings = {
     problem: "研究问题",
@@ -196,12 +197,94 @@ const ReadPaperCatalog = (() => {
       return null;
     }
   }
+  function readingStats(entry) {
+    if (!entry || !Array.isArray(entry.sections)) return { chars: 0, minutes: 0 };
+    let cjk = 0;
+    let words = 0;
+    for (const s of entry.sections) {
+      const plain = stripHeader(s.text || "")
+        .replace(/```[\s\S]*?```/g, " ")
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+        .replace(/[#>*_`|~]/g, " ");
+      const cjkMatches = plain.match(/[\u4e00-\u9fff\u3400-\u4dbf]/g);
+      cjk += cjkMatches ? cjkMatches.length : 0;
+      const latin = plain.replace(/[\u4e00-\u9fff\u3400-\u4dbf]/g, " ").trim();
+      if (latin) words += latin.split(/\s+/).length;
+    }
+    const chars = cjk + words;
+    const minutes = chars ? Math.max(1, Math.round(cjk / 420 + words / 220)) : 0;
+    return { chars, minutes };
+  }
+  function arxivHtmlRef(paper) {
+    const uid = String(paper?.paper_uid || "");
+    const m = /^arxiv:(\d{4}\.\d{4,5})(?:v(\d+))?$/i.exec(uid);
+    if (!m) return null;
+    const id = m[1];
+    const verRaw = m[2] || String(paper?.arxiv_version || "").replace(/^v/i, "");
+    const ver = /^\d+$/.test(verRaw) ? "v" + verRaw : "";
+    return {
+      id,
+      version: ver,
+      url: "https://arxiv.org/html/" + id + ver,
+      fallbackUrl: ver ? "https://arxiv.org/html/" + id : "",
+    };
+  }
+  function scoreFigure(figureNumber, caption) {
+    const text = String(caption || "").toLowerCase();
+    const num = Number.parseInt(String(figureNumber || ""), 10);
+    let score = 0;
+    let kind = "figure";
+    if (num === 1) score += 26;
+    else if (num === 2) score += 18;
+    else if (num === 3) score += 10;
+    if (
+      /\b(overview|architecture|framework|pipeline|system|method|approach|workflow|diagram|illustration|teaser)\b/.test(
+        text,
+      )
+    ) {
+      score += 34;
+      kind = "architecture";
+    } else if (
+      /\b(result|comparison|ablation|performance|evaluation|benchmark|success rate|quantitative|qualitative)\b/.test(
+        text,
+      )
+    ) {
+      score += 20;
+      kind = "result";
+    }
+    if (text.length >= 40) score += 6;
+    return { score, kind };
+  }
+  function cleanHeadingText(raw) {
+    return String(raw ?? "")
+      .replace(/\\([.\\`*_{}[\]()#+\-!~])/g, "$1")
+      .replace(/\s*\[src-\d+\]/gi, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function isValidTocHeading(text, level = 2) {
+    const clean = cleanHeadingText(text);
+    if (!clean) return false;
+    if (level >= 3) {
+      // Reject standalone KPI numbers / durations / percentages like "100%" or "1–2.5 h".
+      const cjkCount = (clean.match(/[\u4e00-\u9fff\u3400-\u4dbf]/g) || []).length;
+      const latinWord = /[a-zA-Z]{3,}/.test(clean);
+      if (cjkCount < 2 && !latinWord) return false;
+    }
+    return true;
+  }
   return {
     kinds,
     topics,
     headings,
     stripHeader,
     recordTitle,
+    readingStats,
+    arxivHtmlRef,
+    scoreFigure,
+    cleanHeadingText,
+    isValidTocHeading,
     load,
     filter,
     chooseEntry,
