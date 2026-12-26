@@ -1337,7 +1337,8 @@
       "arxiv_version": "v1",
       "analysis_scope": "Historical claude/mimo-v2.5 analysis dated 2026-07-19.",
       "notes": [
-        "papers/paperflow/arxiv/arxiv-2504.16054/notes/explainer.zh-CN.md"
+        "papers/paperflow/arxiv/arxiv-2504.16054/notes/explainer.zh-CN.md",
+        "papers/paperflow/arxiv/arxiv-2504.16054/notes/paperflow-analysis.md"
       ]
     },
     {
